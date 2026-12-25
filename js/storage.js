@@ -8,7 +8,7 @@ const STORAGE_KEYS = {
   DECKS: 'hanzi_menu_decks_v1',
   ACTIVE_DECK: 'hanzi_menu_active_deck_v1',
   SETTINGS: 'hanzi_menu_settings_v1',
-  MIGRATION_V2: 'hanzi_menu_migration_v2_lessons_off'
+  MIGRATION_V3: 'hanzi_menu_migration_v3_remove_old_lessons'
 };
 
 const LEGACY_LESSON_IDS = new Set([
@@ -46,14 +46,14 @@ export const storage = {
       if (!raw) {
         const initial = cloneDeep(STARTER_DECKS);
         this.saveDecks(initial);
-        localStorage.setItem(STORAGE_KEYS.MIGRATION_V2, '1');
+        localStorage.setItem(STORAGE_KEYS.MIGRATION_V3, '1');
         return initial;
       }
       let parsed = JSON.parse(raw);
       if (!Array.isArray(parsed) || parsed.length === 0) {
         const initial = cloneDeep(STARTER_DECKS);
         this.saveDecks(initial);
-        localStorage.setItem(STORAGE_KEYS.MIGRATION_V2, '1');
+        localStorage.setItem(STORAGE_KEYS.MIGRATION_V3, '1');
         return initial;
       }
 
@@ -84,19 +84,18 @@ export const storage = {
         parsed = [...missingCurated, ...parsed];
       }
 
-      // One-time migration: default the 5 old Level 9 lesson decks to off
-      if (!localStorage.getItem(STORAGE_KEYS.MIGRATION_V2)) {
-        for (const d of parsed) {
-          if (LEGACY_LESSON_IDS.has(d.id)) {
-            d.enabled = false;
-            modified = true;
-          }
+      // One-time migration: remove the 5 deleted legacy Level 9 lesson decks
+      if (!localStorage.getItem(STORAGE_KEYS.MIGRATION_V3)) {
+        const prevLen = parsed.length;
+        parsed = parsed.filter(d => !LEGACY_LESSON_IDS.has(d.id));
+        if (parsed.length !== prevLen) {
+          modified = true;
         }
         const savedActive = localStorage.getItem(STORAGE_KEYS.ACTIVE_DECK);
         if (!savedActive || LEGACY_LESSON_IDS.has(savedActive)) {
           localStorage.setItem(STORAGE_KEYS.ACTIVE_DECK, 'group:lessons');
         }
-        localStorage.setItem(STORAGE_KEYS.MIGRATION_V2, '1');
+        localStorage.setItem(STORAGE_KEYS.MIGRATION_V3, '1');
       }
 
       if (modified) {
