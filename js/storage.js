@@ -7,8 +7,19 @@ import { STARTER_DECKS } from './starter-decks.js';
 const STORAGE_KEYS = {
   DECKS: 'hanzi_menu_decks_v1',
   ACTIVE_DECK: 'hanzi_menu_active_deck_v1',
-  SETTINGS: 'hanzi_menu_settings_v1'
+  SETTINGS: 'hanzi_menu_settings_v1',
+  MIGRATION_V2: 'hanzi_menu_migration_v2_lessons_off'
 };
+
+const LEGACY_LESSON_IDS = new Set([
+  'deck-level9-lesson1',
+  'deck-level9-week2',
+  'deck-level9-week3',
+  'deck-level9-week4',
+  'deck-level9-week5'
+]);
+
+const CURATED_DECK_IDS = ['deck-curated-phrases', 'deck-curated-vocab'];
 
 const DEFAULT_SETTINGS = {
   studyMode: 'hanzi-first', // 'hanzi-first' | 'recall-first'
@@ -25,33 +36,69 @@ function cloneDeep(obj) {
 }
 
 export const storage = {
+  isDeckEnabled(deck) {
+    return deck?.enabled !== false;
+  },
+
   getDecks() {
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.DECKS);
       if (!raw) {
         const initial = cloneDeep(STARTER_DECKS);
         this.saveDecks(initial);
+        localStorage.setItem(STORAGE_KEYS.MIGRATION_V2, '1');
         return initial;
       }
       let parsed = JSON.parse(raw);
       if (!Array.isArray(parsed) || parsed.length === 0) {
         const initial = cloneDeep(STARTER_DECKS);
         this.saveDecks(initial);
+        localStorage.setItem(STORAGE_KEYS.MIGRATION_V2, '1');
         return initial;
       }
 
-      // Upgrade check: ensure all starter decks (e.g. deck-level9-lesson1) & categories are present
+      // Upgrade check: ensure all starter decks & categories are present
       let modified = false;
+      const missingCurated = [];
       for (const starter of STARTER_DECKS) {
         const existing = parsed.find(d => d.id === starter.id);
         if (!existing) {
-          parsed.push(cloneDeep(starter));
+          if (CURATED_DECK_IDS.includes(starter.id)) {
+            missingCurated.push(cloneDeep(starter));
+          } else {
+            parsed.push(cloneDeep(starter));
+          }
           modified = true;
-        } else if (!existing.category && starter.category) {
-          existing.category = starter.category;
-          modified = true;
+        } else {
+          if (!existing.category && starter.category) {
+            existing.category = starter.category;
+            modified = true;
+          }
+          if (existing.enabled === undefined && starter.enabled !== undefined) {
+            existing.enabled = starter.enabled;
+            modified = true;
+          }
         }
       }
+      if (missingCurated.length > 0) {
+        parsed = [...missingCurated, ...parsed];
+      }
+
+      // One-time migration: default the 5 old Level 9 lesson decks to off
+      if (!localStorage.getItem(STORAGE_KEYS.MIGRATION_V2)) {
+        for (const d of parsed) {
+          if (LEGACY_LESSON_IDS.has(d.id)) {
+            d.enabled = false;
+            modified = true;
+          }
+        }
+        const savedActive = localStorage.getItem(STORAGE_KEYS.ACTIVE_DECK);
+        if (!savedActive || LEGACY_LESSON_IDS.has(savedActive)) {
+          localStorage.setItem(STORAGE_KEYS.ACTIVE_DECK, 'group:lessons');
+        }
+        localStorage.setItem(STORAGE_KEYS.MIGRATION_V2, '1');
+      }
+
       if (modified) {
         this.saveDecks(parsed);
       }
@@ -59,6 +106,21 @@ export const storage = {
     } catch (_) {
       return cloneDeep(STARTER_DECKS);
     }
+  },
+
+  setDeckEnabled(deckId, enabled) {
+    const decks = this.getDecks();
+    const deck = decks.find(d => d.id === deckId);
+    if (!deck) return null;
+    deck.enabled = Boolean(enabled);
+    this.saveDecks(decks);
+
+    // If the user just turned off their currently active single deck, switch to an enabled deck
+    if (!deck.enabled && this.getActiveDeckId() === deckId) {
+      const nextEnabled = decks.find(d => this.isDeckEnabled(d));
+      this.setActiveDeckId(nextEnabled ? nextEnabled.id : 'group:lessons');
+    }
+    return deck;
   },
 
   saveDecks(decks) {
@@ -77,9 +139,9 @@ export const storage = {
         return savedId;
       }
     }
-    const firstId = decks[0]?.id || 'deck-cooking-flavors';
-    localStorage.setItem(STORAGE_KEYS.ACTIVE_DECK, firstId);
-    return firstId;
+    const defaultId = 'group:lessons';
+    localStorage.setItem(STORAGE_KEYS.ACTIVE_DECK, defaultId);
+    return defaultId;
   },
 
   setActiveDeckId(deckId) {
@@ -90,9 +152,11 @@ export const storage = {
     const decks = this.getDecks();
     const activeId = this.getActiveDeckId();
 
-    // Group: Lessons Only
+    // Group: Lessons Only (enabled lesson decks)
     if (activeId === 'group:lessons') {
-      const lessonDecks = decks.filter(d => d.category === 'lesson' || /lesson|课|第/i.test(d.name));
+      const lessonDecks = decks.filter(
+        d => this.isDeckEnabled(d) && (d.category === 'lesson' || /lesson|课|第/i.test(d.name))
+      );
       const combinedCards = [];
       for (const d of lessonDecks) {
         for (const c of d.cards) {
@@ -106,17 +170,17 @@ export const storage = {
       }
       return {
         id: 'group:lessons',
-        name: '📖 Lessons Only',
+        name: '📖 Active Lessons & Lists',
         icon: '📖',
         category: 'group',
-        description: `All lesson decks combined (${lessonDecks.length} lesson${lessonDecks.length > 1 ? 's' : ''}, ${combinedCards.length} words)`,
+        description: `All enabled lesson/vocab decks combined (${lessonDecks.length} deck${lessonDecks.length === 1 ? '' : 's'}, ${combinedCards.length} words)`,
         cards: combinedCards
       };
     }
 
-    // Group: Menu & Food Only
+    // Group: Menu & Food Only (enabled menu decks)
     if (activeId === 'group:menu') {
-      const menuDecks = decks.filter(d => d.category === 'menu');
+      const menuDecks = decks.filter(d => this.isDeckEnabled(d) && d.category === 'menu');
       const combinedCards = [];
       for (const d of menuDecks) {
         for (const c of d.cards) {
@@ -133,15 +197,16 @@ export const storage = {
         name: '🍜 All Menu Decks',
         icon: '🍜',
         category: 'group',
-        description: `All 5 Chinese menu & food decks combined (${combinedCards.length} words)`,
+        description: `All enabled Chinese menu & food decks combined (${combinedCards.length} words)`,
         cards: combinedCards
       };
     }
 
-    // Group: All Decks Combined
+    // Group: All Enabled Decks Combined
     if (activeId === 'group:all') {
+      const enabledDecks = decks.filter(d => this.isDeckEnabled(d));
       const combinedCards = [];
-      for (const d of decks) {
+      for (const d of enabledDecks) {
         for (const c of d.cards) {
           combinedCards.push({
             ...c,
@@ -153,10 +218,10 @@ export const storage = {
       }
       return {
         id: 'group:all',
-        name: '🌟 All Decks Combined',
+        name: '🌟 All Active Decks',
         icon: '🌟',
         category: 'group',
-        description: `All vocabulary cards across all ${decks.length} decks (${combinedCards.length} words)`,
+        description: `All vocabulary cards across ${enabledDecks.length} enabled decks (${combinedCards.length} words)`,
         cards: combinedCards
       };
     }
@@ -197,6 +262,7 @@ export const storage = {
       description: description.trim(),
       icon,
       category,
+      enabled: true,
       cards: []
     };
     decks.unshift(newDeck);

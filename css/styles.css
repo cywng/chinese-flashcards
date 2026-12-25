@@ -1296,6 +1296,47 @@ textarea {
   background: var(--accent-soft);
 }
 
+.deck-card.deck-disabled {
+  opacity: 0.55;
+}
+
+.deck-off-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.deck-toggle-switch {
+  height: 28px;
+  min-width: 46px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.deck-toggle-switch.is-on {
+  background: var(--color-good-bg);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: var(--color-good);
+}
+
+.deck-toggle-switch.is-off {
+  background: var(--bg-elevated);
+  border-color: var(--border-color);
+  color: var(--text-muted);
+}
+
 .deck-card-top {
   display: flex;
   align-items: flex-start;
@@ -1703,6 +1744,10 @@ textarea {
 .switcher-deck-item.active-item {
   border-color: var(--accent-primary);
   background: var(--accent-soft);
+}
+
+.switcher-deck-item.switcher-deck-disabled {
+  opacity: 0.55;
 }
 
 .switcher-deck-info {

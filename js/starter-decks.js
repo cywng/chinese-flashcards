@@ -6,6 +6,697 @@
 
 export const STARTER_DECKS = [
   {
+    id: 'deck-curated-phrases',
+    name: '💬 Curated Phrases',
+    category: 'lesson',
+    enabled: true,
+    description: 'Hand-picked idioms and multi-word expressions.',
+    icon: '💬',
+    cards: [
+      {
+        id: 'cp-1',
+        hanzi: '词不达意',
+        pinyin: 'cí bù dá yì',
+        meaning: 'Words fail to express the intended meaning',
+        notes: '词 (words) + 不 (not) + 达 (reach/convey) + 意 (meaning).',
+        status: 'new'
+      },
+      {
+        id: 'cp-2',
+        hanzi: '泾渭分明',
+        pinyin: 'jīng wèi fēn míng',
+        meaning: 'Clear-cut / sharply distinct (no gray area)',
+        notes: 'From the Jing (泾) and Wei (渭) rivers whose clear and muddy waters meet without mixing.',
+        status: 'new'
+      },
+      {
+        id: 'cp-3',
+        hanzi: '马马虎虎',
+        pinyin: 'mǎ ma hū hū',
+        meaning: 'So-so / careless / passable',
+        notes: 'Literally "horse-horse tiger-tiger". Used for "just okay" or doing something carelessly.',
+        status: 'new'
+      },
+      {
+        id: 'cp-4',
+        hanzi: '模模糊糊',
+        pinyin: 'mó mo hū hū',
+        meaning: 'Vague / blurry / indistinct',
+        notes: 'AABB reduplication of 模糊 (mó hu, blurry/vague) for emphasis.',
+        status: 'new'
+      },
+      {
+        id: 'cp-5',
+        hanzi: '热火朝天',
+        pinyin: 'rè huǒ cháo tiān',
+        meaning: 'Bustling with activity / in full swing',
+        notes: 'Literally "blazing fire reaching the sky" — lively, energetic, and enthusiastic atmosphere.',
+        status: 'new'
+      },
+      {
+        id: 'cp-6',
+        hanzi: '不冷不热',
+        pinyin: 'bù lěng bù rè',
+        meaning: 'Neither cold nor hot / lukewarm',
+        notes: 'Describes comfortable mild weather or a lukewarm/indifferent attitude.',
+        status: 'new'
+      },
+      {
+        id: 'cp-7',
+        hanzi: '双十一购物节',
+        pinyin: 'shuāng shí yī gòu wù jié',
+        meaning: 'Singles\' Day Shopping Festival (Nov 11)',
+        notes: '双十一 (Double 11) + 购物 (shopping) + 节 (festival). China\'s biggest online sales event.',
+        status: 'new'
+      },
+      {
+        id: 'cp-8',
+        hanzi: '古老的历史',
+        pinyin: 'gǔ lǎo de lì shǐ',
+        meaning: 'Ancient history',
+        notes: '古老 (ancient/age-old) + 的 + 历史 (history).',
+        status: 'new'
+      },
+      {
+        id: 'cp-9',
+        hanzi: '一知半解',
+        pinyin: 'yī zhī bàn jiě',
+        meaning: 'Half-baked knowledge / scant understanding',
+        notes: '一知 (know a little) + 半解 (half understand). Knowing something only superficially.',
+        status: 'new'
+      },
+      {
+        id: 'cp-10',
+        hanzi: '老少皆宜',
+        pinyin: 'lǎo shào jiē yí',
+        meaning: 'Suitable for all ages (young and old alike)',
+        notes: '老 (old) + 少 (shào, young) + 皆 (all) + 宜 (suitable).',
+        status: 'new'
+      },
+      {
+        id: 'cp-11',
+        hanzi: '气宇轩昂',
+        pinyin: 'qì yǔ xuān áng',
+        meaning: 'Dignified, commanding, and impressive in bearing',
+        notes: '气宇 (bearing/aura) + 轩昂 (lofty/spirited). High praise for someone\'s presence.',
+        status: 'new'
+      }
+    ]
+  },
+  {
+    id: 'deck-curated-vocab',
+    name: '📝 Curated Vocab',
+    category: 'lesson',
+    enabled: true,
+    description: 'Hand-picked everyday vocabulary for active review.',
+    icon: '📝',
+    cards: [
+      {
+        id: 'cv-1',
+        hanzi: '节日',
+        pinyin: 'jié rì',
+        meaning: 'Festival / holiday',
+        notes: '节 (festival/node) + 日 (day). E.g. 传统节日 (traditional festival).',
+        status: 'new'
+      },
+      {
+        id: 'cv-2',
+        hanzi: '古建筑',
+        pinyin: 'gǔ jiàn zhù',
+        meaning: 'Ancient architecture / historic buildings',
+        notes: '古 (ancient) + 建筑 (building/architecture).',
+        status: 'new'
+      },
+      {
+        id: 'cv-3',
+        hanzi: '利用',
+        pinyin: 'lì yòng',
+        meaning: 'Make use of / utilize / take advantage of',
+        notes: 'Can be neutral ("utilize resources") or negative ("take advantage of someone"). Compare 使用 & 实用.',
+        status: 'new'
+      },
+      {
+        id: 'cv-4',
+        hanzi: '实用',
+        pinyin: 'shí yòng',
+        meaning: 'Practical / useful',
+        notes: '实 (real/solid) + 用 (use). Adjective for something genuinely handy in daily life.',
+        status: 'new'
+      },
+      {
+        id: 'cv-5',
+        hanzi: '使用',
+        pinyin: 'shǐ yòng',
+        meaning: 'Use / employ / operate',
+        notes: 'Standard neutral verb for using tools, apps, languages, or objects.',
+        status: 'new'
+      },
+      {
+        id: 'cv-6',
+        hanzi: '方言',
+        pinyin: 'fāng yán',
+        meaning: 'Regional dialect',
+        notes: '方 (region/place) + 言 (speech). E.g. 广东方言, 四川方言.',
+        status: 'new'
+      },
+      {
+        id: 'cv-7',
+        hanzi: '计划',
+        pinyin: 'jì huà',
+        meaning: 'Plan / project / to plan',
+        notes: 'Both noun and verb. E.g. 旅行计划 (travel plan).',
+        status: 'new'
+      },
+      {
+        id: 'cv-8',
+        hanzi: '影响',
+        pinyin: 'yǐng xiǎng',
+        meaning: 'Influence / impact / to affect',
+        notes: '影 (shadow) + 响 (echo). Used as both noun and verb.',
+        status: 'new'
+      },
+      {
+        id: 'cv-9',
+        hanzi: '流行',
+        pinyin: 'liú xíng',
+        meaning: 'Popular / trendy / fashionable',
+        notes: '流 (flow/spread) + 行 (travel/circulate). E.g. 流行音乐 (pop music).',
+        status: 'new'
+      },
+      {
+        id: 'cv-10',
+        hanzi: '词汇',
+        pinyin: 'cí huì',
+        meaning: 'Vocabulary / lexicon',
+        notes: '词 (word) + 汇 (collection). E.g. 词汇量 (vocabulary size).',
+        status: 'new'
+      },
+      {
+        id: 'cv-11',
+        hanzi: '通知',
+        pinyin: 'tōng zhī',
+        meaning: 'Notify / inform / notice',
+        notes: '通 (pass through/communicate) + 知 (know). Both verb and noun.',
+        status: 'new'
+      },
+      {
+        id: 'cv-12',
+        hanzi: '有趣',
+        pinyin: 'yǒu qù',
+        meaning: 'Interesting / fun / engaging',
+        notes: '有 (have) + 趣 (interest/charm). More concise/written than 有意思.',
+        status: 'new'
+      },
+      {
+        id: 'cv-13',
+        hanzi: '精确',
+        pinyin: 'jīng què',
+        meaning: 'Precise / exact (down to fine detail)',
+        notes: '精 (fine/refined) + 确 (certain). Stronger emphasis on fine precision than 准确.',
+        status: 'new'
+      },
+      {
+        id: 'cv-14',
+        hanzi: '准确',
+        pinyin: 'zhǔn què',
+        meaning: 'Accurate / correct / spot-on',
+        notes: '准 (accurate/standard) + 确 (certain). E.g. 发音很准确 (very accurate pronunciation).',
+        status: 'new'
+      },
+      {
+        id: 'cv-15',
+        hanzi: '闲聊 / 寒暄',
+        speak: '闲聊，寒暄',
+        pinyin: 'xián liáo / hán xuān',
+        meaning: 'Chat casually / exchange pleasantries (small talk)',
+        notes: '闲聊 (relaxed casual chat) vs. 寒暄 (polite greeting/small talk, lit. asking about cold & warmth).',
+        status: 'new'
+      },
+      {
+        id: 'cv-16',
+        hanzi: '推断',
+        pinyin: 'tuī duàn',
+        meaning: 'Infer / deduce / conclude',
+        notes: '推 (push/reason forward) + 断 (judge/decide).',
+        status: 'new'
+      },
+      {
+        id: 'cv-17',
+        hanzi: '分享',
+        pinyin: 'fēn xiǎng',
+        meaning: 'Share (experiences, food, ideas, posts)',
+        notes: '分 (divide/share) + 享 (enjoy).',
+        status: 'new'
+      },
+      {
+        id: 'cv-18',
+        hanzi: '大纲',
+        pinyin: 'dà gāng',
+        meaning: 'Outline / syllabus / framework',
+        notes: '大 (main/big) + 纲 (guiding rope of a net).',
+        status: 'new'
+      },
+      {
+        id: 'cv-19',
+        hanzi: '目的地',
+        pinyin: 'mù dì dì',
+        meaning: 'Destination',
+        notes: '目的 (goal/purpose) + 地 (place).',
+        status: 'new'
+      },
+      {
+        id: 'cv-20',
+        hanzi: '唯一',
+        pinyin: 'wéi yī',
+        meaning: 'Only / sole / unique',
+        notes: '唯 (only) + 一 (one). E.g. 唯一的选择 (the only choice).',
+        status: 'new'
+      },
+      {
+        id: 'cv-21',
+        hanzi: '潮湿',
+        pinyin: 'cháo shī',
+        meaning: 'Humid / damp / moist',
+        notes: 'Both characters have the 氵 (water) radical.',
+        status: 'new'
+      },
+      {
+        id: 'cv-22',
+        hanzi: '淡季',
+        pinyin: 'dàn jì',
+        meaning: 'Off-season / low season',
+        notes: '淡 (light/slow) + 季 (season). Opposite of 旺季.',
+        status: 'new'
+      },
+      {
+        id: 'cv-23',
+        hanzi: '旺季',
+        pinyin: 'wàng jì',
+        meaning: 'Peak season / busy season',
+        notes: '旺 (prosperous/booming) + 季 (season). Opposite of 淡季.',
+        status: 'new'
+      },
+      {
+        id: 'cv-24',
+        hanzi: '春季',
+        pinyin: 'chūn jì',
+        meaning: 'Spring (season)',
+        notes: '春 (spring) + 季 (season). More formal than 春天.',
+        status: 'new'
+      },
+      {
+        id: 'cv-25',
+        hanzi: '夏季',
+        pinyin: 'xià jì',
+        meaning: 'Summer (season)',
+        notes: '夏 (summer) + 季 (season). More formal than 夏天.',
+        status: 'new'
+      },
+      {
+        id: 'cv-26',
+        hanzi: '秋季',
+        pinyin: 'qiū jì',
+        meaning: 'Autumn / fall (season)',
+        notes: '秋 (autumn) + 季 (season). More formal than 秋天.',
+        status: 'new'
+      },
+      {
+        id: 'cv-27',
+        hanzi: '冬季',
+        pinyin: 'dōng jì',
+        meaning: 'Winter (season)',
+        notes: '冬 (winter) + 季 (season). More formal than 冬天.',
+        status: 'new'
+      },
+      {
+        id: 'cv-28',
+        hanzi: '春节',
+        pinyin: 'chūn jié',
+        meaning: 'Spring Festival / Lunar New Year',
+        notes: '春 (spring) + 节 (festival).',
+        status: 'new'
+      },
+      {
+        id: 'cv-29',
+        hanzi: '中秋节',
+        pinyin: 'zhōng qiū jié',
+        meaning: 'Mid-Autumn Festival',
+        notes: '中 (mid) + 秋 (autumn) + 节 (festival).',
+        status: 'new'
+      },
+      {
+        id: 'cv-30',
+        hanzi: '雪季',
+        pinyin: 'xuě jì',
+        meaning: 'Snow season / ski season',
+        notes: '雪 (snow) + 季 (season).',
+        status: 'new'
+      },
+      {
+        id: 'cv-31',
+        hanzi: '假日',
+        pinyin: 'jià rì',
+        meaning: 'Holiday / day off',
+        notes: '假 (jià, leave/holiday) + 日 (day). Often refers to a public holiday or weekend day.',
+        status: 'new'
+      },
+      {
+        id: 'cv-32',
+        hanzi: '假期',
+        pinyin: 'jià qī',
+        meaning: 'Vacation / holiday period',
+        notes: '假 (jià, holiday) + 期 (period). Refers to a multi-day break or vacation span.',
+        status: 'new'
+      },
+      {
+        id: 'cv-33',
+        hanzi: '攀岩季',
+        pinyin: 'pān yán jì',
+        meaning: 'Rock climbing season',
+        notes: '攀岩 (rock climbing) + 季 (season).',
+        status: 'new'
+      },
+      {
+        id: 'cv-34',
+        hanzi: '融入了',
+        pinyin: 'róng rù le',
+        meaning: 'Blended into / integrated into',
+        notes: '融 (melt/blend) + 入 (enter) + 了. E.g. 融入了当地生活 (integrated into local life).',
+        status: 'new'
+      },
+      {
+        id: 'cv-35',
+        hanzi: '主动',
+        pinyin: 'zhǔ dòng',
+        meaning: 'Proactive / take the initiative',
+        notes: 'Opposite of 被动 (bèi dòng, passive).',
+        status: 'new'
+      },
+      {
+        id: 'cv-36',
+        hanzi: '改进',
+        pinyin: 'gǎi jìn',
+        meaning: 'Improve / refine / make better',
+        notes: '改 (change) + 进 (advance). Used for processes, methods, or products.',
+        status: 'new'
+      },
+      {
+        id: 'cv-37',
+        hanzi: '社交 / 社会交往',
+        speak: '社交，社会交往',
+        pinyin: 'shè jiāo / shè huì jiāo wǎng',
+        meaning: 'Socializing / social interaction',
+        notes: '社交 is the common short form of 社会交往 (social intercourse/interaction).',
+        status: 'new'
+      },
+      {
+        id: 'cv-38',
+        hanzi: '线上办公',
+        pinyin: 'xiàn shàng bàn gōng',
+        meaning: 'Online / remote work (WFH)',
+        notes: '线上 (online) + 办公 (do office work).',
+        status: 'new'
+      },
+      {
+        id: 'cv-39',
+        hanzi: '社媒',
+        pinyin: 'shè méi',
+        meaning: 'Social media',
+        notes: 'Short for 社交媒体 (shè jiāo méi tǐ).',
+        status: 'new'
+      },
+      {
+        id: 'cv-40',
+        hanzi: '意外',
+        pinyin: 'yì wài',
+        meaning: 'Unexpected / accident / surprise',
+        notes: '意 (expectation) + 外 (outside). Can be adj ("unexpected") or noun ("accident").',
+        status: 'new'
+      },
+      {
+        id: 'cv-41',
+        hanzi: '参与感',
+        pinyin: 'cān yù gǎn',
+        meaning: 'Sense of participation / feeling involved',
+        notes: '参与 (participate) + 感 (feeling/sense).',
+        status: 'new'
+      },
+      {
+        id: 'cv-42',
+        hanzi: '在生活中',
+        pinyin: 'zài shēng huó zhōng',
+        meaning: 'In daily life / in real life',
+        notes: '在 (in) + 生活 (life) + 中 (middle/within).',
+        status: 'new'
+      },
+      {
+        id: 'cv-43',
+        hanzi: '社群',
+        pinyin: 'shè qún',
+        meaning: 'Community / interest group',
+        notes: '社 (society/club) + 群 (group). Common for hobby or online communities.',
+        status: 'new'
+      },
+      {
+        id: 'cv-44',
+        hanzi: '新一代',
+        pinyin: 'xīn yī dài',
+        meaning: 'New generation / next generation',
+        notes: '新 (new) + 一代 (one generation).',
+        status: 'new'
+      },
+      {
+        id: 'cv-45',
+        hanzi: '人群',
+        pinyin: 'rén qún',
+        meaning: 'Crowd / group of people / demographic',
+        notes: '人 (people) + 群 (group/crowd).',
+        status: 'new'
+      },
+      {
+        id: 'cv-46',
+        hanzi: '手感',
+        pinyin: 'shǒu gǎn',
+        meaning: 'Tactile feel / hand-feel / touch (in sports or games)',
+        notes: '手 (hand) + 感 (feel). Describes texture to the touch or being "in the zone" (手感很好).',
+        status: 'new'
+      },
+      {
+        id: 'cv-47',
+        hanzi: '印象深刻',
+        pinyin: 'yìn xiàng shēn kè',
+        meaning: 'Leave a deep impression / memorable',
+        notes: '印象 (impression) + 深刻 (deep/profound).',
+        status: 'new'
+      },
+      {
+        id: 'cv-48',
+        hanzi: '计算 / 算计',
+        speak: '计算，算计',
+        pinyin: 'jì suàn / suàn ji',
+        meaning: 'Calculate (neutral) vs. scheme / plot against (negative)',
+        notes: 'Same two characters flipped! 计算 = math/compute; 算计 = calculate selfishly or plot against someone.',
+        status: 'new'
+      },
+      {
+        id: 'cv-49',
+        hanzi: '茉莉',
+        pinyin: 'mò lì',
+        meaning: 'Jasmine',
+        notes: 'Both characters have the 艹 (grass/plant) radical. E.g. 茉莉花茶 (jasmine tea).',
+        status: 'new'
+      },
+      {
+        id: 'cv-50',
+        hanzi: '蔬菜',
+        pinyin: 'shū cài',
+        meaning: 'Vegetables',
+        notes: 'Both characters carry the 艹 (plant) radical.',
+        status: 'new'
+      },
+      {
+        id: 'cv-51',
+        hanzi: '菠菜',
+        pinyin: 'bō cài',
+        meaning: 'Spinach',
+        notes: '艹 (plant) radical. Compare 菠萝 (bō luó, pineapple).',
+        status: 'new'
+      },
+      {
+        id: 'cv-52',
+        hanzi: '卷心菜 / 包菜',
+        speak: '卷心菜，包菜',
+        pinyin: 'juǎn xīn cài / bāo cài',
+        meaning: 'Cabbage',
+        notes: '卷心菜 (rolled-heart veggie) and 包菜 (wrapped veggie) are common everyday names for cabbage.',
+        status: 'new'
+      },
+      {
+        id: 'cv-53',
+        hanzi: '葱',
+        pinyin: 'cōng',
+        meaning: 'Scallion / green onion',
+        notes: 'One of the 3 essential Chinese aromatics: 葱姜蒜 (scallion, ginger, garlic).',
+        status: 'new'
+      },
+      {
+        id: 'cv-54',
+        hanzi: '蒜',
+        pinyin: 'suàn',
+        meaning: 'Garlic',
+        notes: 'E.g. 蒜蓉 (minced garlic), 大蒜 (garlic bulb).',
+        status: 'new'
+      },
+      {
+        id: 'cv-55',
+        hanzi: '姜',
+        pinyin: 'jiāng',
+        meaning: 'Ginger',
+        notes: 'E.g. 生姜 (fresh ginger), 姜丝 (shredded ginger).',
+        status: 'new'
+      },
+      {
+        id: 'cv-56',
+        hanzi: '接受',
+        pinyin: 'jiē shòu',
+        meaning: 'Accept / receive / come to terms with',
+        notes: '接 (receive/catch) + 受 (accept/endure).',
+        status: 'new'
+      },
+      {
+        id: 'cv-57',
+        hanzi: '允许',
+        pinyin: 'yǔn xǔ',
+        meaning: 'Allow / permit',
+        notes: 'Example: 你得到 council 的允许了吗？(Did you get permission from the council?)',
+        status: 'new'
+      },
+      {
+        id: 'cv-58',
+        hanzi: '类似',
+        pinyin: 'lèi sì',
+        meaning: 'Similar / analogous',
+        notes: '类 (category/kind) + 似 (resemble).',
+        status: 'new'
+      },
+      {
+        id: 'cv-59',
+        hanzi: '忌口',
+        pinyin: 'jì kǒu',
+        meaning: 'Dietary restrictions / avoid certain foods',
+        notes: 'Example: 我没什么忌口。(I don\'t have any dietary restrictions / I eat anything.)',
+        status: 'new'
+      },
+      {
+        id: 'cv-60',
+        hanzi: '遇见',
+        pinyin: 'yù jiàn',
+        meaning: 'Meet / come across / encounter',
+        notes: 'Example: 我没遇见过。(I\'ve never come across / encountered that.)',
+        status: 'new'
+      },
+      {
+        id: 'cv-61',
+        hanzi: '禁忌',
+        pinyin: 'jìn jì',
+        meaning: 'Taboo / forbidden practice',
+        notes: '禁 (forbid) + 忌 (avoid/taboo). E.g. 文化禁忌 (cultural taboo).',
+        status: 'new'
+      },
+      {
+        id: 'cv-62',
+        hanzi: '规律',
+        pinyin: 'guī lǜ',
+        meaning: 'Regular / pattern / routine',
+        notes: 'E.g. 生活很规律 (live a regular routine), 找规律 (find the pattern).',
+        status: 'new'
+      },
+      {
+        id: 'cv-63',
+        hanzi: '流浪猫 / 狗',
+        speak: '流浪猫，流浪狗',
+        pinyin: 'liú làng māo / gǒu',
+        meaning: 'Stray cat / stray dog',
+        notes: '流浪 (wander/roam homelessly) + 猫 (cat) / 狗 (dog).',
+        status: 'new'
+      },
+      {
+        id: 'cv-64',
+        hanzi: '单身汉',
+        pinyin: 'dān shēn hàn',
+        meaning: 'Bachelor / single man',
+        notes: '单身 (single) + 汉 (man/fellow).',
+        status: 'new'
+      },
+      {
+        id: 'cv-65',
+        hanzi: '收养 / 领养',
+        speak: '收养，领养',
+        pinyin: 'shōu yǎng / lǐng yǎng',
+        meaning: 'Adopt (a pet or child)',
+        notes: '收养 (take in and raise) and 领养 (formally adopt, e.g. 领养代替购买 — adopt, don\'t shop).',
+        status: 'new'
+      },
+      {
+        id: 'cv-66',
+        hanzi: '幸运',
+        pinyin: 'xìng yùn',
+        meaning: 'Lucky / fortunate',
+        notes: '幸 (fortunate) + 运 (luck/fortune).',
+        status: 'new'
+      },
+      {
+        id: 'cv-67',
+        hanzi: '家乡',
+        pinyin: 'jiā xiāng',
+        meaning: 'Hometown / native place',
+        notes: '家 (home/family) + 乡 (countryside/native village). Warm, nostalgic tone.',
+        status: 'new'
+      },
+      {
+        id: 'cv-68',
+        hanzi: '安全感',
+        pinyin: 'ān quán gǎn',
+        meaning: 'Sense of security / feeling safe',
+        notes: '安全 (safe/secure) + 感 (feeling/sense).',
+        status: 'new'
+      },
+      {
+        id: 'cv-69',
+        hanzi: '沐浴',
+        pinyin: 'mù yù',
+        meaning: 'Bathe / shower / be bathed in',
+        notes: 'Literary/formal for bathing (沐浴露 = body wash) or figuratively 沐浴在阳光下 (bathed in sunlight).',
+        status: 'new'
+      },
+      {
+        id: 'cv-70',
+        hanzi: '字辈',
+        pinyin: 'zì bèi',
+        meaning: 'Generation character (in traditional Chinese names)',
+        notes: '字 (character) + 辈 (generation). A shared character in given names marking one\'s generation in a clan.',
+        status: 'new'
+      },
+      {
+        id: 'cv-71',
+        hanzi: '婚礼',
+        pinyin: 'hūn lǐ',
+        meaning: 'Wedding / wedding ceremony',
+        notes: '婚 (marriage) + 礼 (ceremony/ritual).',
+        status: 'new'
+      },
+      {
+        id: 'cv-72',
+        hanzi: '姑娘 / 靓女 / 美女',
+        speak: '姑娘，靓女，美女',
+        pinyin: 'gū niang / liàng nǚ / měi nǚ',
+        meaning: 'Young woman / pretty lady (casual forms of address)',
+        notes: '姑娘 (northern/gentle), 靓女 (Cantonese/southern "pretty girl"), 美女 (ubiquitous casual address in China).',
+        status: 'new'
+      }
+    ]
+  },
+  {
     id: 'deck-cooking-flavors',
     name: '🔥 烹饪与口味 (Cooking & Flavors)',
     category: 'menu',
@@ -934,6 +1625,7 @@ export const STARTER_DECKS = [
     id: 'deck-level9-lesson1',
     name: '📖 Level 9 Lesson 1 (Lesson Notes)',
     category: 'lesson',
+    enabled: false,
     description: 'Precision vocabulary from today\'s lesson: social interaction, visiting relatives, idioms, nuanced verbs, and daily communication.',
     icon: '📖',
     cards: [
@@ -1239,6 +1931,7 @@ export const STARTER_DECKS = [
     id: 'deck-level9-week2',
     name: '📅 Level 9 Week 2 (Travel, Seasons & Intro Radicals)',
     category: 'lesson',
+    enabled: false,
     description: 'Travel planning, seasons & holidays, everyday verbs/idioms, basic character roots, and first radicals with examples (口, 门, 扌, 王).',
     icon: '📅',
     cards: [
@@ -1821,6 +2514,7 @@ export const STARTER_DECKS = [
     id: 'deck-level9-week3',
     name: '🌿 Level 9 Week 3 (Work, Life, Radicals & Pictographs)',
     category: 'lesson',
+    enabled: false,
     description: 'Work & WFH, socializing & mahjong, Australian life & diet, radical families (艹, 木, 氵, ⺮, 玉, 金), and oracle-bone pictographs.',
     icon: '🌿',
     cards: [
@@ -2621,6 +3315,7 @@ export const STARTER_DECKS = [
     id: 'deck-level9-week4',
     name: '🧱 Level 9 Week 4 (Illustrated Radicals & 宇 Family)',
     category: 'lesson',
+    enabled: false,
     description: 'Visual radical etymology from Lesson 4: 宝盖头 (宀) & the 宇 word family, 单人旁 (亻), and 女字旁 (女).',
     icon: '🧱',
     cards: [
@@ -2696,6 +3391,7 @@ export const STARTER_DECKS = [
     id: 'deck-level9-week5',
     name: '✋ Level 9 Week 5 (手/扌 Hand Radical & Everyday Verbs)',
     category: 'lesson',
+    enabled: false,
     description: 'Deep dive into 手 → 提手旁 (扌), "把"字句 action verbs, 品 product words, leave types, and relationship terms.',
     icon: '✋',
     cards: [

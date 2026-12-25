@@ -818,7 +818,12 @@ function renderWordList() {
 
   const decks = storage.getDecks();
   const activeDeckId = storage.getActiveDeckId();
-  const sourceDecks = scope === 'all' ? decks : decks.filter(d => d.id === activeDeckId);
+  const sourceDecks =
+    scope === 'all'
+      ? decks.filter(d => storage.isDeckEnabled(d))
+      : activeDeckId.startsWith('group:')
+      ? [storage.getActiveDeck()].filter(Boolean)
+      : decks.filter(d => d.id === activeDeckId);
 
   const rows = [];
   for (const deck of sourceDecks) {
@@ -863,13 +868,13 @@ function renderWordList() {
     `;
 
     item.querySelector('.row-speak-btn')?.addEventListener('click', () => {
-      speech.speak(card.hanzi);
+      speech.speak(card.speak || card.hanzi);
     });
     item.querySelector('.row-edit-btn')?.addEventListener('click', () => {
-      openEditCardModal(deck.id, card);
+      openEditCardModal(card._deckId || deck.id, card);
     });
     item.querySelector('.row-del-btn')?.addEventListener('click', () => {
-      storage.deleteCard(deck.id, card.id);
+      storage.deleteCard(card._deckId || deck.id, card.id);
       loadActiveDeckIntoStudy(false);
       renderWordList();
       showToast(`Deleted "${card.hanzi}"`);
@@ -1026,12 +1031,15 @@ function renderDecksGrid() {
   const decks = storage.getDecks();
   const activeId = storage.getActiveDeckId();
 
-  // Update launcher and category tab counts
+  // Update launcher and category tab counts (launchers reflect enabled decks)
   const lessonDecks = decks.filter(d => d.category === 'lesson' || /lesson|课|第/i.test(d.name));
-  const lessonWords = lessonDecks.reduce((s, d) => s + d.cards.length, 0);
+  const enabledLessonDecks = lessonDecks.filter(d => storage.isDeckEnabled(d));
+  const lessonWords = enabledLessonDecks.reduce((s, d) => s + d.cards.length, 0);
   const menuDecks = decks.filter(d => d.category === 'menu');
-  const menuWords = menuDecks.reduce((s, d) => s + d.cards.length, 0);
-  const totalWords = decks.reduce((s, d) => s + d.cards.length, 0);
+  const enabledMenuDecks = menuDecks.filter(d => storage.isDeckEnabled(d));
+  const menuWords = enabledMenuDecks.reduce((s, d) => s + d.cards.length, 0);
+  const enabledDecks = decks.filter(d => storage.isDeckEnabled(d));
+  const totalWords = enabledDecks.reduce((s, d) => s + d.cards.length, 0);
 
   const lCount = document.getElementById('launcherLessonsCount');
   const mCount = document.getElementById('launcherMenuCount');
@@ -1055,24 +1063,32 @@ function renderDecksGrid() {
     displayDecks = menuDecks;
   }
 
+  // Sort enabled decks before disabled ones within the current tab
+  displayDecks = [...displayDecks].sort((a, b) => Number(storage.isDeckEnabled(b)) - Number(storage.isDeckEnabled(a)));
+
   container.innerHTML = '';
   displayDecks.forEach(deck => {
+    const isEnabled = storage.isDeckEnabled(deck);
     const total = deck.cards.length;
     const mastered = deck.cards.filter(c => c.status === 'mastered').length;
     const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
 
     const cardEl = document.createElement('div');
-    cardEl.className = `deck-card ${deck.id === activeId ? 'active-deck' : ''}`;
+    cardEl.className = `deck-card ${deck.id === activeId ? 'active-deck' : ''} ${!isEnabled ? 'deck-disabled' : ''}`;
     cardEl.innerHTML = `
       <div class="deck-card-top">
         <div>
           <div class="deck-card-title">
             <span>${escapeHtml(deck.icon || '🍜')}</span>
             <span>${escapeHtml(deck.name)}</span>
+            ${!isEnabled ? `<span class="deck-off-badge">Off</span>` : ''}
           </div>
           <div class="deck-card-desc">${escapeHtml(deck.description || '')}</div>
         </div>
         <div class="deck-card-btns">
+          <button type="button" class="deck-toggle-switch ${isEnabled ? 'is-on' : 'is-off'}" title="${isEnabled ? 'Turn deck off (exclude from groups)' : 'Turn deck on (include in groups)'}" aria-pressed="${isEnabled}">
+            ${isEnabled ? 'ON' : 'OFF'}
+          </button>
           <button type="button" class="icon-mini-btn deck-reset-btn" title="Reset mastery progress">🔄</button>
           ${decks.length > 1 ? `<button type="button" class="icon-mini-btn deck-delete-btn" title="Delete deck">🗑️</button>` : ''}
         </div>
@@ -1092,6 +1108,15 @@ function renderDecksGrid() {
       loadActiveDeckIntoStudy(false);
       refreshAllViews();
       switchTab('view-study');
+    });
+
+    cardEl.querySelector('.deck-toggle-switch')?.addEventListener('click', e => {
+      e.stopPropagation();
+      const nextEnabled = !isEnabled;
+      storage.setDeckEnabled(deck.id, nextEnabled);
+      loadActiveDeckIntoStudy(false);
+      refreshAllViews();
+      showToast(`${nextEnabled ? '✅ Enabled' : '⏸️ Turned off'} "${deck.name}"`);
     });
 
     cardEl.querySelector('.deck-reset-btn')?.addEventListener('click', e => {
@@ -1216,7 +1241,7 @@ function initModals() {
   });
 
   document.getElementById('selectAllDecksBtn')?.addEventListener('click', () => {
-    storage.getDecks().forEach(d => selectedDeckIdsForMulti.add(d.id));
+    storage.getDecks().filter(d => storage.isDeckEnabled(d)).forEach(d => selectedDeckIdsForMulti.add(d.id));
     renderDeckSwitcherModalContent();
   });
 
@@ -1257,21 +1282,24 @@ function renderDeckSwitcherModalContent() {
   const activeId = storage.getActiveDeckId();
   const decks = storage.getDecks();
 
-  // Counts for groups
-  const lessonDecks = decks.filter(d => d.category === 'lesson' || /lesson|课|第/i.test(d.name));
+  // Counts for groups (enabled decks only)
+  const lessonDecks = decks.filter(
+    d => storage.isDeckEnabled(d) && (d.category === 'lesson' || /lesson|课|第/i.test(d.name))
+  );
   const lessonCount = lessonDecks.reduce((sum, d) => sum + d.cards.length, 0);
 
-  const menuDecks = decks.filter(d => d.category === 'menu');
+  const menuDecks = decks.filter(d => storage.isDeckEnabled(d) && d.category === 'menu');
   const menuCount = menuDecks.reduce((sum, d) => sum + d.cards.length, 0);
 
-  const totalCount = decks.reduce((sum, d) => sum + d.cards.length, 0);
+  const enabledDecks = decks.filter(d => storage.isDeckEnabled(d));
+  const totalCount = enabledDecks.reduce((sum, d) => sum + d.cards.length, 0);
 
   const groupLessonsCount = document.getElementById('groupLessonsCount');
   const groupMenuCount = document.getElementById('groupMenuCount');
   const groupAllCount = document.getElementById('groupAllCount');
-  if (groupLessonsCount) groupLessonsCount.textContent = `${lessonDecks.length} Lessons (${lessonCount} words)`;
-  if (groupMenuCount) groupMenuCount.textContent = `5 Decks (${menuCount} words)`;
-  if (groupAllCount) groupAllCount.textContent = `${decks.length} Decks (${totalCount} words)`;
+  if (groupLessonsCount) groupLessonsCount.textContent = `${lessonDecks.length} Active (${lessonCount} words)`;
+  if (groupMenuCount) groupMenuCount.textContent = `${menuDecks.length} Decks (${menuCount} words)`;
+  if (groupAllCount) groupAllCount.textContent = `${enabledDecks.length} Active (${totalCount} words)`;
 
   // Highlight active preset button if active
   document.querySelectorAll('.group-preset-btn').forEach(btn => {
@@ -1292,12 +1320,14 @@ function renderDeckSwitcherModalContent() {
   if (!listContainer) return;
   listContainer.innerHTML = '';
 
-  decks.forEach(deck => {
+  const sortedDecks = [...decks].sort((a, b) => Number(storage.isDeckEnabled(b)) - Number(storage.isDeckEnabled(a)));
+  sortedDecks.forEach(deck => {
+    const isEnabled = storage.isDeckEnabled(deck);
     const isChecked = selectedDeckIdsForMulti.has(deck.id);
     const isCurrentActive = deck.id === activeId;
 
     const item = document.createElement('div');
-    item.className = `switcher-deck-item ${isCurrentActive ? 'active-item' : ''}`;
+    item.className = `switcher-deck-item ${isCurrentActive ? 'active-item' : ''} ${!isEnabled ? 'switcher-deck-disabled' : ''}`;
     item.innerHTML = `
       <div class="switcher-deck-info">
         ${
@@ -1307,11 +1337,11 @@ function renderDeckSwitcherModalContent() {
         }
         <div class="switcher-deck-titles">
           <div class="switcher-deck-name">${escapeHtml(deck.name)}</div>
-          <div class="switcher-deck-meta">${deck.cards.length} words · ${deck.category === 'lesson' ? '📖 Lesson' : '🍜 Menu'}</div>
+          <div class="switcher-deck-meta">${deck.cards.length} words · ${deck.category === 'lesson' ? '📖 Lesson' : '🍜 Menu'}${!isEnabled ? ' · Off' : ''}</div>
         </div>
       </div>
       <div class="switcher-deck-action">
-        ${isMultiSelectMode ? (isChecked ? '☑ Selected' : '☐ Tap to pick') : isCurrentActive ? '✓ Active' : 'Select'}
+        ${isMultiSelectMode ? (isChecked ? '☑ Selected' : '☐ Tap to pick') : isCurrentActive ? '✓ Active' : !isEnabled ? 'Off' : 'Select'}
       </div>
     `;
 
