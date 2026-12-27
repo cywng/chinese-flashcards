@@ -30,7 +30,7 @@
   --color-good-bg: rgba(16, 185, 129, 0.14);
 
   --pinyin-color: #fbbf24;
-  --shadow-card: 0 14px 34px -6px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 8px 20px -4px rgba(0, 0, 0, 0.38), 0 0 1px 1px rgba(255, 255, 255, 0.06);
 }
 
 [data-theme="light"] {
@@ -59,7 +59,7 @@
   --color-good-bg: rgba(5, 150, 105, 0.1);
 
   --pinyin-color: #b45309;
-  --shadow-card: 0 12px 28px -6px rgba(15, 23, 42, 0.12), 0 0 1px 1px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 8px 20px -4px rgba(15, 23, 42, 0.1), 0 0 1px 1px rgba(15, 23, 42, 0.08);
 }
 
 :root {
@@ -98,6 +98,7 @@ body {
   font-family: var(--font-ui);
   line-height: 1.45;
   overflow-x: hidden;
+  touch-action: manipulation;
 }
 
 button,
@@ -106,6 +107,28 @@ select,
 textarea {
   font-family: inherit;
   color: inherit;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+/* Shared inline-flex button base */
+.icon-pill-btn,
+.mini-action-btn,
+.helper-chip-btn,
+.audio-play-btn,
+.audio-slow-btn,
+.primary-btn,
+.primary-sm-btn,
+.secondary-btn,
+.secondary-sm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 .hidden {
@@ -202,9 +225,6 @@ textarea {
 
 .icon-pill-btn {
   height: var(--h-ctrl-sm);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 5px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
@@ -212,10 +232,7 @@ textarea {
   padding: 0 12px;
   font-size: 0.78rem;
   font-weight: 600;
-  line-height: 1;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.15s ease;
+  transition: background-color 0.08s ease, border-color 0.08s ease, color 0.08s ease;
 }
 
 .icon-pill-btn.serif-active {
@@ -294,7 +311,7 @@ textarea {
   color: var(--text-muted);
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s ease;
+  transition: background-color 0.08s ease, color 0.08s ease;
 }
 
 .seg-btn.active {
@@ -302,7 +319,7 @@ textarea {
   color: #ffffff;
 }
 
-.study-Secondary-controls {
+.study-secondary-controls {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--h-ctrl-sm);
   align-items: center;
@@ -326,9 +343,6 @@ textarea {
 
 .mini-action-btn {
   height: var(--h-ctrl-sm);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 4px;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
@@ -336,9 +350,6 @@ textarea {
   padding: 0 8px;
   font-size: 0.78rem;
   font-weight: 600;
-  line-height: 1;
-  cursor: pointer;
-  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   min-width: 0;
@@ -364,16 +375,20 @@ textarea {
   width: 100%;
   height: 6px;
   background: var(--bg-surface);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   overflow: hidden;
   border: 1px solid var(--border-color);
 }
 
 .progress-bar-fill {
+  width: 100%;
   height: 100%;
   background: linear-gradient(90deg, var(--accent-primary), #fbbf24);
-  border-radius: 999px;
-  transition: width 0.25s ease;
+  border-radius: var(--r-pill);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.12s ease-out;
+  will-change: transform;
 }
 
 .progress-meta {
@@ -400,6 +415,7 @@ textarea {
   max-height: 460px;
   margin: 2px 0;
   user-select: none;
+  contain: layout style;
 }
 
 .flashcard {
@@ -409,7 +425,9 @@ textarea {
   min-height: 330px;
   border-radius: 20px;
   transform-style: preserve-3d;
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
+  will-change: transform;
+  touch-action: pan-y;
   cursor: pointer;
   outline: none;
 }
@@ -478,7 +496,7 @@ textarea {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
 }
 
 .status-new {
@@ -596,9 +614,6 @@ textarea {
 
 .helper-chip-btn {
   height: var(--h-ctrl-sm);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 5px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
@@ -606,11 +621,8 @@ textarea {
   padding: 0 12px;
   font-size: 0.78rem;
   font-weight: 600;
-  line-height: 1;
   color: var(--text-secondary);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.15s ease;
+  transition: border-color 0.08s ease, color 0.08s ease, background-color 0.08s ease;
 }
 
 .helper-chip-btn:hover,
@@ -641,13 +653,7 @@ textarea {
   padding: 0 14px;
   font-size: 0.8rem;
   font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 5px;
-  white-space: nowrap;
 }
 
 .audio-play-btn:active {
@@ -656,9 +662,6 @@ textarea {
 
 .audio-slow-btn {
   height: var(--h-ctrl-sm);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 4px;
   background: var(--bg-elevated);
   color: var(--text-secondary);
@@ -667,9 +670,6 @@ textarea {
   padding: 0 12px;
   font-size: 0.78rem;
   font-weight: 600;
-  line-height: 1;
-  cursor: pointer;
-  white-space: nowrap;
 }
 
 .icon-mini-btn {
@@ -809,7 +809,7 @@ textarea {
   border: 1px solid var(--border-color);
   border-radius: 12px;
   width: 40px;
-  height: 54px;
+  height: var(--h-ctrl-lg);
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--text-secondary);
@@ -825,8 +825,8 @@ textarea {
 }
 
 .rate-btn {
-  height: 54px;
-  border-radius: 14px;
+  height: var(--h-ctrl-lg);
+  border-radius: var(--r-lg);
   border: 1px solid transparent;
   display: flex;
   flex-direction: column;
@@ -835,7 +835,7 @@ textarea {
   gap: 1px;
   cursor: pointer;
   font-weight: 700;
-  transition: transform 0.1s ease;
+  transition: transform 0.08s ease;
 }
 
 .rate-btn:active {
@@ -1045,9 +1045,6 @@ textarea {
 
 .primary-btn {
   height: var(--h-ctrl-md);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 6px;
   background: var(--accent-primary);
   color: #ffffff;
@@ -1056,10 +1053,8 @@ textarea {
   padding: 0 16px;
   font-size: 0.88rem;
   font-weight: 700;
-  cursor: pointer;
   text-align: center;
-  white-space: nowrap;
-  transition: background 0.15s ease;
+  transition: background-color 0.08s ease;
 }
 
 .primary-btn:hover {
@@ -1068,9 +1063,6 @@ textarea {
 
 .primary-sm-btn {
   height: var(--h-ctrl-sm);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 4px;
   background: var(--accent-primary);
   color: #ffffff;
@@ -1079,15 +1071,10 @@ textarea {
   padding: 0 12px;
   font-size: 0.78rem;
   font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
 }
 
 .secondary-btn {
   height: var(--h-ctrl-md);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 6px;
   background: var(--bg-elevated);
   color: var(--text-primary);
@@ -1096,16 +1083,11 @@ textarea {
   padding: 0 14px;
   font-size: 0.85rem;
   font-weight: 600;
-  cursor: pointer;
   text-align: center;
-  white-space: nowrap;
 }
 
 .secondary-sm-btn {
   height: var(--h-ctrl-sm);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 4px;
   background: var(--bg-elevated);
   color: var(--text-primary);
@@ -1114,8 +1096,6 @@ textarea {
   padding: 0 12px;
   font-size: 0.78rem;
   font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
 }
 
 .full-width-btn {
@@ -1147,6 +1127,8 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
 }
 
 .preview-item-top {
@@ -1219,6 +1201,12 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
+
+.word-list-sentinel {
+  height: 1px;
 }
 
 .word-row-main {
@@ -1282,13 +1270,14 @@ textarea {
 .deck-card {
   background: var(--bg-input);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
+  border-radius: var(--r-lg);
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   cursor: pointer;
-  transition: border-color 0.15s ease;
+  contain: layout style;
+  transition: border-color 0.08s ease;
 }
 
 .deck-card.active-deck {
@@ -1308,7 +1297,7 @@ textarea {
   color: var(--text-muted);
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   padding: 1px 7px;
 }
 
@@ -1316,13 +1305,13 @@ textarea {
   height: 28px;
   min-width: 46px;
   padding: 0 9px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   border: 1px solid var(--border-color);
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.03em;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.08s ease, border-color 0.08s ease, color 0.08s ease;
 }
 
 .deck-toggle-switch.is-on {
@@ -1421,12 +1410,6 @@ textarea {
   gap: 8px;
 }
 
-.file-label-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
 /* ==================== BOTTOM NAVIGATION ==================== */
 .bottom-nav {
   position: fixed;
@@ -1523,7 +1506,7 @@ textarea {
   background: #1e293b;
   color: #f8fafc;
   border: 1px solid var(--accent-primary);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   padding: 8px 16px;
   font-size: 0.82rem;
   font-weight: 600;
@@ -1537,9 +1520,6 @@ textarea {
   border-color: var(--accent-soft);
   color: var(--accent-primary);
   font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
 }
 
 .deck-origin-pill {
@@ -1548,7 +1528,7 @@ textarea {
   color: var(--accent-primary);
   background: var(--accent-soft);
   border: 1px solid rgba(249, 115, 22, 0.3);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   padding: 2px 8px;
   white-space: nowrap;
   max-width: 140px;
@@ -1582,7 +1562,7 @@ textarea {
   justify-content: center;
   gap: 4px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.08s ease;
   font-size: 0.76rem;
   font-weight: 700;
   text-align: center;
@@ -1641,7 +1621,7 @@ textarea {
   font-weight: 600;
   color: var(--text-muted);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.08s ease, color 0.08s ease;
   text-align: center;
   white-space: nowrap;
 }
@@ -1655,8 +1635,6 @@ textarea {
 .modal-deck-switcher {
   max-width: 520px;
   max-height: 85vh;
-  display: flex;
-  flex-direction: column;
   gap: 12px;
 }
 
@@ -1677,7 +1655,7 @@ textarea {
   text-align: center;
   gap: 4px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.08s ease, border-color 0.08s ease;
 }
 
 .group-preset-btn:hover,
@@ -1737,7 +1715,7 @@ textarea {
   justify-content: space-between;
   gap: 10px;
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color 0.08s ease, border-color 0.08s ease;
 }
 
 .switcher-deck-item:hover,
@@ -1808,9 +1786,6 @@ textarea {
   .deck-group-presets {
     grid-template-columns: 1fr;
   }
-}
-
-@media (max-width: 420px) {
   .hanzi-display {
     font-size: 3.6rem;
   }
@@ -1825,5 +1800,23 @@ textarea {
   }
   .backup-btn-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard,
+  .progress-bar-fill,
+  .rate-btn,
+  .icon-pill-btn,
+  .seg-btn,
+  .helper-chip-btn,
+  .deck-card,
+  .deck-toggle-switch,
+  .launcher-pill-btn,
+  .cat-tab,
+  .group-preset-btn,
+  .switcher-deck-item,
+  .primary-btn {
+    transition: none;
   }
 }

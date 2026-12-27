@@ -2,7 +2,7 @@
  * Service Worker for 100% Offline Mobile Study
  */
 
-const CACHE_NAME = 'hanzi-menu-pwa-v11';
+const CACHE_NAME = 'hanzi-menu-pwa-v13';
 const ASSETS = [
   './',
   './index.html',

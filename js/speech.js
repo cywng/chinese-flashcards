@@ -3,14 +3,27 @@
  * Works 100% client-side on iOS Safari, Android Chrome, and Desktop browsers.
  */
 
+const RE_ZH_LANG = /zh|cmn|chinese/i;
+const RE_ZH_NAME = /Chinese|中文|普通话|Ting/;
+const RE_PAREN_ASCII = /\([a-zA-Z0-9\s,]+\)/g;
+const IS_IOS = typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+function voiceScore(v) {
+  const l = (v.lang || '').toLowerCase();
+  if (l === 'zh-cn' || l === 'cmn-hans-cn' || l === 'zh_cn') return 3;
+  if (l.includes('cn') || l.includes('hans')) return 2;
+  if (l.includes('tw')) return 1;
+  return 0;
+}
+
 class SpeechController {
   constructor() {
     this.supported = typeof window !== 'undefined' && 'speechSynthesis' in window;
     this.voices = [];
     this.selectedVoiceURI = null;
-    this.rate = 0.88; // Slightly paced for clear tone pronunciation
-    this.autoPlayOnFlip = true;
+    this.rate = 0.88;
     this.unlocked = false;
+    this._pendingTimer = null;
 
     if (this.supported) {
       this.loadVoices();
@@ -20,47 +33,20 @@ class SpeechController {
     }
   }
 
-  loadVoices() {
+  loadVoices(allVoices) {
     if (!this.supported) return [];
-    const allVoices = window.speechSynthesis.getVoices() || [];
-    // Filter for Chinese voices (Mandarin simplified/traditional)
-    this.voices = allVoices.filter(v => {
-      const lang = (v.lang || '').toLowerCase();
-      return (
-        lang.startsWith('zh') ||
-        lang.includes('cmn') ||
-        lang.includes('chinese') ||
-        v.name.includes('Chinese') ||
-        v.name.includes('中文') ||
-        v.name.includes('普通话') ||
-        v.name.includes('Ting')
-      );
-    });
-
-    // Sort so zh-CN comes before zh-TW / zh-HK (which might be Cantonese)
-    this.voices.sort((a, b) => {
-      const score = v => {
-        const l = (v.lang || '').toLowerCase();
-        if (l === 'zh-cn' || l === 'cmn-hans-cn' || l === 'zh_cn') return 3;
-        if (l.includes('cn') || l.includes('hans')) return 2;
-        if (l.includes('tw')) return 1;
-        return 0;
-      };
-      return score(b) - score(a);
-    });
-
+    const list = allVoices || window.speechSynthesis.getVoices() || [];
+    this.voices = list
+      .filter(v => RE_ZH_LANG.test(v.lang || '') || RE_ZH_NAME.test(v.name || ''))
+      .sort((a, b) => voiceScore(b) - voiceScore(a));
     return this.voices;
   }
 
-  /**
-   * Unlocks Web Speech API on mobile iOS Safari on first touch/click event
-   */
   unlockAudio() {
     if (!this.supported || this.unlocked) return;
     this.unlocked = true;
-    // Empty-utterance unlock is only needed for iOS Safari; on desktop Chromium it can race with the first speak()
-    const isIOS = typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent);
-    if (!isIOS) return;
+    // Empty-utterance unlock is only needed on iOS Safari
+    if (!IS_IOS) return;
     try {
       const silent = new SpeechSynthesisUtterance('');
       silent.volume = 0;
@@ -86,33 +72,35 @@ class SpeechController {
    */
   speak(text, options = {}) {
     if (!this.supported || !text) {
-      if (options.onError) options.onError('Speech synthesis not supported in this browser.');
+      options.onError?.('Speech synthesis not supported in this browser.');
       return false;
     }
 
-    const allVoices = window.speechSynthesis.getVoices() || [];
+    const synth = window.speechSynthesis;
+    const allVoices = synth.getVoices() || [];
     if (allVoices.length === 0) {
-      if (options.onError) options.onError('no-voices');
+      options.onError?.('no-voices');
       return false;
     }
+    if (!this.voices.length) this.loadVoices(allVoices);
 
-    // Extract Chinese characters or clean out English parentheticals if any
-    const cleanText = text.replace(/\([a-zA-Z0-9\s,]+\)/g, '').trim() || text;
+    const cleanText = text.replace(RE_PAREN_ASCII, '').trim() || text;
 
     try {
-      const wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
-      if (wasBusy) {
-        window.speechSynthesis.cancel();
-      }
-      if (window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
+      if (this._pendingTimer) {
+        clearTimeout(this._pendingTimer);
+        this._pendingTimer = null;
       }
 
+      const wasBusy = synth.speaking || synth.pending;
+      if (wasBusy) synth.cancel();
+      if (synth.paused) synth.resume();
+
       const startSpeak = () => {
+        this._pendingTimer = null;
         const utterance = new SpeechSynthesisUtterance(cleanText);
         utterance.lang = 'zh-CN';
         utterance.rate = options.rate || this.rate;
-        utterance.pitch = 1.0;
 
         const voice = this.getBestVoice();
         if (voice) {
@@ -122,29 +110,21 @@ class SpeechController {
 
         if (options.onStart) utterance.onstart = options.onStart;
         if (options.onEnd) utterance.onend = options.onEnd;
-        utterance.onerror = err => {
-          if (options.onError) options.onError(err);
-        };
+        if (options.onError) utterance.onerror = options.onError;
 
-        window.speechSynthesis.speak(utterance);
+        synth.speak(utterance);
       };
 
       // Avoid Chromium bug where cancel() synchronously drops the next speak()
       if (wasBusy) {
-        setTimeout(startSpeak, 50);
+        this._pendingTimer = setTimeout(startSpeak, 50);
       } else {
         startSpeak();
       }
       return true;
     } catch (err) {
-      if (options.onError) options.onError(err);
+      options.onError?.(err);
       return false;
-    }
-  }
-
-  stop() {
-    if (this.supported) {
-      window.speechSynthesis.cancel();
     }
   }
 }

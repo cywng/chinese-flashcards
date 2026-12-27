@@ -15,9 +15,6 @@
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="apple-touch-icon" href="icons/icon.svg" />
   <link rel="stylesheet" href="css/styles.css" />
-
-  <!-- Optional CDN pinyin-pro for extended rare characters (app also has a full built-in offline dictionary) -->
-  <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.27.0/dist/index.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -52,15 +49,15 @@
         <!-- Study Mode & Filter Bar -->
         <div class="study-toolbar">
           <div class="segmented-control" role="tablist" aria-label="Study Mode">
-            <button id="modeHanziBtn" class="seg-btn active" data-mode="hanzi-first" title="Show Hanzi on front to practice reading">
+            <button class="seg-btn active" data-mode="hanzi-first" title="Show Hanzi on front to practice reading">
               📖 Read Hanzi
             </button>
-            <button id="modeRecallBtn" class="seg-btn" data-mode="recall-first" title="Show English on front to practice recalling precise Chinese words">
+            <button class="seg-btn" data-mode="recall-first" title="Show English on front to practice recalling precise Chinese words">
               🎯 Recall Word
             </button>
           </div>
 
-          <div class="study-Secondary-controls">
+          <div class="study-secondary-controls">
             <button id="studyDeckSwitchBtn" class="mini-action-btn deck-toggle-pill-btn" title="Toggle Deck or Lessons Only">
               🗂️ <span id="studyDeckBtnLabel">Decks</span> ▾
             </button>
@@ -78,7 +75,7 @@
         <!-- Progress Bar -->
         <div class="progress-row">
           <div class="progress-bar-track">
-            <div id="studyProgressBar" class="progress-bar-fill" style="width: 0%"></div>
+            <div id="studyProgressBar" class="progress-bar-fill"></div>
           </div>
           <div class="progress-meta">
             <span id="studyCounterText">1 / 24</span>
@@ -94,7 +91,7 @@
               <div class="card-top-bar">
                 <span id="cardStatusBadge" class="status-badge status-new">New</span>
                 <span id="frontDeckOriginBadge" class="deck-origin-pill hidden">📖 Lesson 1</span>
-                <span id="cardModeHint" class="card-mode-label">Tap card to flip</span>
+                <span class="card-mode-label">Tap card to flip</span>
               </div>
 
               <div class="card-center-content">
@@ -409,7 +406,7 @@
           <div class="backup-btn-grid">
             <button id="exportJsonBtn" class="secondary-btn" type="button">📤 Export All (JSON)</button>
             <button id="copyDeckTextBtn" class="secondary-btn" type="button">📋 Copy Deck as Text</button>
-            <label class="secondary-btn file-label-btn">
+            <label class="secondary-btn">
               📥 Import JSON Backup
               <input type="file" id="importJsonFileInput" accept=".json" hidden />
             </label>
