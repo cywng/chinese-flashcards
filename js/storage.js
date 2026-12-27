@@ -78,6 +78,17 @@ export const storage = {
             existing.enabled = starter.enabled;
             modified = true;
           }
+          // Merge any newly added cards into curated decks while preserving user mastery status
+          if (CURATED_DECK_IDS.includes(starter.id) && Array.isArray(existing.cards)) {
+            const existingIds = new Set(existing.cards.map(c => c.id));
+            const existingHanzi = new Set(existing.cards.map(c => c.hanzi));
+            for (const card of starter.cards) {
+              if (!existingIds.has(card.id) && !existingHanzi.has(card.hanzi)) {
+                existing.cards.push(cloneDeep(card));
+                modified = true;
+              }
+            }
+          }
         }
       }
       if (missingCurated.length > 0) {

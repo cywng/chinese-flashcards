@@ -15,9 +15,9 @@ Vibe coded webapp
 
 ### 2. Deck Toggling (Individual, Lessons Only, Groups)
 Tap the **top header pill** or **`[ 🗂️ Deck ▾ ]`** on the toolbar to open the switcher:
-* **📖 Lessons Only**: Combines your curated decks (*Curated Phrases* + *Curated Vocab*, 83 words).
+* **📖 Lessons Only**: Combines your curated decks (*Curated Phrases* + *Curated Vocab*, 150 words).
 * **🍜 Menus & Dining**: Combines all 5 restaurant/food decks (110 words).
-* **🌟 All Decks Combined**: Studies all enabled decks across your library (193 words).
+* **🌟 All Decks Combined**: Studies all enabled decks across your library (260 words).
 * **Individual Deck**: Tap any single deck to study it alone.
 * **🎛️ Multi-Select**: Tap to check/uncheck any custom combination of decks.
 
@@ -39,10 +39,10 @@ Tap the **top header pill** or **`[ 🗂️ Deck ▾ ]`** on the toolbar to open
 
 ---
 
-## 📚 Included Decks (193 Cards)
+## 📚 Included Decks (260 Cards)
 
-1. **💬 Curated Phrases** (11 cards): Hand-picked idioms and expressions (`词不达意`, `泾渭分明`, `马马虎虎`, `模模糊糊`, `热火朝天`, `气宇轩昂`...).
-2. **📝 Curated Vocab** (72 cards): Hand-picked everyday vocabulary, seasons/holidays, social & work terms, veggies, and example sentences.
+1. **💬 Curated Phrases** (18 cards): Hand-picked idioms and expressions (`词不达意`, `泾渭分明`, `马马虎虎`, `半斤八两`, `把酒言欢`, `日出而作，日落而息`...).
+2. **📝 Curated Vocab** (132 cards): Hand-picked everyday vocabulary, seasons/holidays, social & work terms, travel/visas, seafood, and example sentences.
 3. **🔥 烹饪与口味** (24 cards): `红烧`, `清蒸`, `爆炒`, `干煸`, `水煮`, `蒜蓉`, `麻辣`, `酸辣`, `鱼香`...
 4. **🥩 肉类与海鲜** (22 cards): `五花肉`, `里脊肉`, `排骨`, `牛腩`, `肥牛`, `毛肚`, `鸭血`, `虾仁`, `生蚝`...
 5. **🍜 面食与米饭** (22 cards): `牛肉面`, `炸酱面`, `担担面`, `刀削面`, `干炒牛河`, `酸辣粉`, `小笼包`, `生煎`...

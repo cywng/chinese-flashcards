@@ -100,6 +100,62 @@ export const STARTER_DECKS = [
         meaning: 'Dignified, commanding, and impressive in bearing',
         notes: '气宇 (bearing/aura) + 轩昂 (lofty/spirited). High praise for someone\'s presence.',
         status: 'new'
+      },
+      {
+        id: 'cp-12',
+        hanzi: '无印良品',
+        pinyin: 'wú yìn liáng pǐn',
+        meaning: 'MUJI (lit. "no-brand quality goods")',
+        notes: '无印 (no brand/stamp) + 良品 (quality goods). Japanese minimalist retail brand.',
+        status: 'new'
+      },
+      {
+        id: 'cp-13',
+        hanzi: '晚婚晚育',
+        pinyin: 'wǎn hūn wǎn yù',
+        meaning: 'Late marriage and late childbearing',
+        notes: '晚 (late) + 婚 (marriage) + 晚 (late) + 育 (childbearing).',
+        status: 'new'
+      },
+      {
+        id: 'cp-14',
+        hanzi: '自由恋爱',
+        pinyin: 'zì yóu liàn ài',
+        meaning: 'Free-choice romance / marrying for love',
+        notes: '自由 (free/autonomous) + 恋爱 (romantic relationship). Contrast with arranged marriage (包办婚姻) or 相亲.',
+        status: 'new'
+      },
+      {
+        id: 'cp-15',
+        hanzi: '半斤八两',
+        pinyin: 'bàn jīn bā liǎng',
+        meaning: 'Six of one, half a dozen of the other / equally matched',
+        notes: 'Historically 1 斤 = 16 两, so 半斤 (half a jin) = 八两 (8 liang) — practically the same (often slightly ironic).',
+        status: 'new'
+      },
+      {
+        id: 'cp-16',
+        hanzi: '把酒言欢',
+        pinyin: 'bǎ jiǔ yán huān',
+        meaning: 'Drink and chat merrily together',
+        notes: '把酒 (hold up a glass of wine) + 言欢 (talk happily). Enjoying drinks and lively conversation with friends.',
+        status: 'new'
+      },
+      {
+        id: 'cp-17',
+        hanzi: '生意兴隆',
+        pinyin: 'shēng yì xīng lóng',
+        meaning: 'Wishing a prosperous / booming business',
+        notes: '生意 (business) + 兴隆 (thriving/prosperous). Classic blessing for shop openings and Lunar New Year.',
+        status: 'new'
+      },
+      {
+        id: 'cp-18',
+        hanzi: '日出而作，日落而息',
+        pinyin: 'rì chū ér zuò, rì luò ér xī',
+        meaning: 'Work at sunrise, rest at sunset',
+        notes: '日出 (sunrise) + 而作 (and work) + 日落 (sunset) + 而息 (and rest). Describes a simple, regular rhythm of life.',
+        status: 'new'
       }
     ]
   },
@@ -692,6 +748,496 @@ export const STARTER_DECKS = [
         pinyin: 'gū niang / liàng nǚ / měi nǚ',
         meaning: 'Young woman / pretty lady (casual forms of address)',
         notes: '姑娘 (northern/gentle), 靓女 (Cantonese/southern "pretty girl"), 美女 (ubiquitous casual address in China).',
+        status: 'new'
+      },
+      {
+        id: 'cv-73',
+        hanzi: '打卡',
+        pinyin: 'dǎ kǎ',
+        meaning: 'Clock in/out; check in at a trendy spot / log a daily habit',
+        notes: 'Originally punching a time card at work; now widely used for visiting viral cafes/landmarks or tracking daily study.',
+        status: 'new'
+      },
+      {
+        id: 'cv-74',
+        hanzi: '印',
+        pinyin: 'yìn',
+        meaning: 'Print / stamp / seal / mark',
+        notes: 'E.g. 打印 (print), 印象 (impression), 无印良品 (no-stamp quality goods).',
+        status: 'new'
+      },
+      {
+        id: 'cv-75',
+        hanzi: '良品',
+        pinyin: 'liáng pǐn',
+        meaning: 'Quality product / fine goods',
+        notes: '良 (good/fine) + 品 (product/goods). E.g. 无印良品 (MUJI).',
+        status: 'new'
+      },
+      {
+        id: 'cv-76',
+        hanzi: '食品',
+        pinyin: 'shí pǐn',
+        meaning: 'Food / food products (commercial/packaged)',
+        notes: '食 (food/eat) + 品 (product). E.g. 食品安全 (food safety).',
+        status: 'new'
+      },
+      {
+        id: 'cv-77',
+        hanzi: '药品',
+        pinyin: 'yào pǐn',
+        meaning: 'Medicine / pharmaceuticals',
+        notes: '药 (medicine) + 品 (product).',
+        status: 'new'
+      },
+      {
+        id: 'cv-78',
+        hanzi: '字句',
+        pinyin: 'zì jù',
+        meaning: 'Words and sentences / phrasing',
+        notes: '字 (character/word) + 句 (sentence).',
+        status: 'new'
+      },
+      {
+        id: 'cv-79',
+        hanzi: '“把”字句',
+        speak: '把字句',
+        pinyin: '"bǎ" zì jù',
+        meaning: 'The "bǎ" sentence structure (grammar)',
+        notes: 'Pattern: Subject + 把 + Object + Verb + Result/Complement (emphasizes what happens to the object).',
+        status: 'new'
+      },
+      {
+        id: 'cv-80',
+        hanzi: '外卖',
+        pinyin: 'wài mài',
+        meaning: 'Takeaway / food delivery',
+        notes: '外 (outside) + 卖 (sell). E.g. 点外卖 (order food delivery). Contrast with 堂食 (dine-in).',
+        status: 'new'
+      },
+      {
+        id: 'cv-81',
+        hanzi: '快递',
+        pinyin: 'kuài dì',
+        meaning: 'Express delivery / courier / parcel',
+        notes: '快 (fast) + 递 (deliver/hand over). E.g. 取快递 (pick up a parcel).',
+        status: 'new'
+      },
+      {
+        id: 'cv-82',
+        hanzi: '找',
+        pinyin: 'zhǎo',
+        meaning: 'Look for / find / give change (money)',
+        notes: '提手旁 (扌). E.g. 找工作 (look for a job), 找钱 (give change).',
+        status: 'new'
+      },
+      {
+        id: 'cv-83',
+        hanzi: '对象',
+        pinyin: 'duì xiàng',
+        meaning: 'Romantic partner (boyfriend/girlfriend); target / object',
+        notes: 'E.g. 找对象 (look for a partner), 谈对象 (be dating).',
+        status: 'new'
+      },
+      {
+        id: 'cv-84',
+        hanzi: '交换',
+        pinyin: 'jiāo huàn',
+        meaning: 'Exchange / swap',
+        notes: 'E.g. 交换项目 (exchange program), 交换生 (exchange student), 交换联系方式 (exchange contact info).',
+        status: 'new'
+      },
+      {
+        id: 'cv-85',
+        hanzi: '无限时',
+        pinyin: 'wú xiàn shí',
+        meaning: 'Unlimited time / no time limit',
+        notes: '无 (no) + 限 (limit) + 时 (time). Often seen at buffets, cafes, or karaoke.',
+        status: 'new'
+      },
+      {
+        id: 'cv-86',
+        hanzi: '爬山',
+        pinyin: 'pá shān',
+        meaning: 'Hike / climb a mountain',
+        notes: '爬 (climb/crawl) + 山 (mountain).',
+        status: 'new'
+      },
+      {
+        id: 'cv-87',
+        hanzi: '爪',
+        speak: '爪，猫爪，鸡爪',
+        pinyin: 'zhuǎ / zhǎo',
+        meaning: 'Paw / claw (e.g. 猫爪 cat paw, 鸡爪 chicken feet)',
+        notes: 'Spoken zhuǎ for animal paws/feet (猫爪, 鸡爪); literary zhǎo in idioms (张牙舞爪).',
+        status: 'new'
+      },
+      {
+        id: 'cv-88',
+        hanzi: '实际上',
+        pinyin: 'shí jì shàng',
+        meaning: 'Actually / in fact / in reality',
+        notes: '实际 (reality/actual) + 上. More formal than 其实 (qí shí).',
+        status: 'new'
+      },
+      {
+        id: 'cv-89',
+        hanzi: '市政厅',
+        pinyin: 'shì zhèng tīng',
+        meaning: 'City hall / town hall / council',
+        notes: '市政 (municipal government) + 厅 (hall).',
+        status: 'new'
+      },
+      {
+        id: 'cv-90',
+        hanzi: '除非',
+        pinyin: 'chú fēi',
+        meaning: 'Unless / only if',
+        notes: 'Often paired with 否则 (otherwise) or 才 (only then).',
+        status: 'new'
+      },
+      {
+        id: 'cv-91',
+        hanzi: '盲盒',
+        pinyin: 'máng hé',
+        meaning: 'Blind box (mystery collectible toy box)',
+        notes: '盲 (blind) + 盒 (box). Huge trend in China (e.g. Pop Mart / 泡泡玛特).',
+        status: 'new'
+      },
+      {
+        id: 'cv-92',
+        hanzi: '铁轨',
+        pinyin: 'tiě guǐ',
+        meaning: 'Railway track / train rails',
+        notes: '铁 (iron) + 轨 (track/rail).',
+        status: 'new'
+      },
+      {
+        id: 'cv-93',
+        hanzi: '放假',
+        pinyin: 'fàng jià',
+        meaning: 'Have a holiday / go on break / day off',
+        notes: 'Leave types: 请事假 (personal leave) / 请病假 (sick leave) / 请年假 (annual leave) / 请婚假 (marriage leave).',
+        status: 'new'
+      },
+      {
+        id: 'cv-94',
+        hanzi: '结婚率 / 生育率',
+        speak: '结婚率，生育率',
+        pinyin: 'jié hūn lǜ / shēng yù lǜ',
+        meaning: 'Marriage rate / birth rate',
+        notes: '率 (lǜ) = rate / ratio. Also 利率 (interest rate), 效率 (efficiency).',
+        status: 'new'
+      },
+      {
+        id: 'cv-95',
+        hanzi: '相亲',
+        pinyin: 'xiāng qīn',
+        meaning: 'Blind date / matchmaking meeting',
+        notes: 'Often arranged by parents, relatives, or matchmakers with marriage in mind.',
+        status: 'new'
+      },
+      {
+        id: 'cv-96',
+        hanzi: '生产',
+        pinyin: 'shēng chǎn',
+        meaning: 'Produce / manufacture; give birth (medical/formal)',
+        notes: '生 (generate/birth) + 产 (produce/deliver).',
+        status: 'new'
+      },
+      {
+        id: 'cv-97',
+        hanzi: '生育',
+        pinyin: 'shēng yù',
+        meaning: 'Give birth / childbearing / fertility',
+        notes: 'Not 生日 (shēng rì, birthday)! 生 (give birth) + 育 (raise/nurture).',
+        status: 'new'
+      },
+      {
+        id: 'cv-98',
+        hanzi: '派对',
+        pinyin: 'pài duì',
+        meaning: 'Party',
+        notes: 'Transliteration of English "party". E.g. 生日派对 (birthday party).',
+        status: 'new'
+      },
+      {
+        id: 'cv-99',
+        hanzi: '聚会',
+        pinyin: 'jù huì',
+        meaning: 'Gathering / get-together / meetup',
+        notes: '聚 (gather) + 会 (meet). E.g. 朋友聚会 (friends get-together).',
+        status: 'new'
+      },
+      {
+        id: 'cv-100',
+        hanzi: '聚餐',
+        pinyin: 'jù cān',
+        meaning: 'Group meal / dine together',
+        notes: '聚 (gather) + 餐 (meal). Common for team dinners (公司聚餐) or family/friend feasts.',
+        status: 'new'
+      },
+      {
+        id: 'cv-101',
+        hanzi: '聚',
+        pinyin: 'jù',
+        meaning: 'Gather / get together / assemble',
+        notes: 'Example: 我们今天聚在这里，是为了庆祝 xx 生日。(We gathered here today to celebrate xx\'s birthday.)',
+        status: 'new'
+      },
+      {
+        id: 'cv-102',
+        hanzi: '随意',
+        pinyin: 'suí yì',
+        meaning: 'Casual / as you please / at will',
+        notes: '随 (follow) + 意 (wish/will). E.g. 请随意 (please make yourself at home / feel free).',
+        status: 'new'
+      },
+      {
+        id: 'cv-103',
+        hanzi: '运气',
+        pinyin: 'yùn qi',
+        meaning: 'Luck / fortune',
+        notes: 'Example: 一半看运气，一半看技巧。(Half depends on luck, half on skill.)',
+        status: 'new'
+      },
+      {
+        id: 'cv-104',
+        hanzi: '技巧',
+        pinyin: 'jì qiǎo',
+        meaning: 'Skill / technique / knack',
+        notes: 'Example: 一半看运气，一半看技巧。(Half depends on luck, half on skill.)',
+        status: 'new'
+      },
+      {
+        id: 'cv-105',
+        hanzi: '谦虚',
+        pinyin: 'qiān xū',
+        meaning: 'Modest / humble',
+        notes: 'E.g. 你太谦虚了 (You\'re being too modest).',
+        status: 'new'
+      },
+      {
+        id: 'cv-106',
+        hanzi: '社区',
+        pinyin: 'shè qū',
+        meaning: 'Neighborhood / local community',
+        notes: '社 (society/community) + 区 (area/district). Compare 社群 (interest-based community).',
+        status: 'new'
+      },
+      {
+        id: 'cv-107',
+        hanzi: '堂食',
+        pinyin: 'táng shí',
+        meaning: 'Dine-in (eating at the restaurant)',
+        notes: '堂 (dining hall) + 食 (eat). Opposite of 外卖 (delivery) / 打包 (takeaway).',
+        status: 'new'
+      },
+      {
+        id: 'cv-108',
+        hanzi: '便利店',
+        pinyin: 'biàn lì diàn',
+        meaning: 'Convenience store',
+        notes: '便利 (convenient) + 店 (shop). E.g. 7-Eleven, FamilyMart (全家), Lawson (罗森).',
+        status: 'new'
+      },
+      {
+        id: 'cv-109',
+        hanzi: '美食广场 / 美食街',
+        speak: '美食广场，美食街',
+        pinyin: 'měi shí guǎng chǎng / měi shí jiē',
+        meaning: 'Food court / food street',
+        notes: '美食 (delicious food) + 广场 (plaza/court) / 街 (street).',
+        status: 'new'
+      },
+      {
+        id: 'cv-110',
+        hanzi: '超高温',
+        pinyin: 'chāo gāo wēn',
+        meaning: 'Ultra-high temperature (UHT / extreme heat)',
+        notes: '超 (ultra/super) + 高温 (high temperature).',
+        status: 'new'
+      },
+      {
+        id: 'cv-111',
+        hanzi: '钥匙',
+        pinyin: 'yào shi',
+        meaning: 'Key',
+        notes: 'Note pronunciation: 钥 is yào (4th tone) and 匙 is neutral shi here!',
+        status: 'new'
+      },
+      {
+        id: 'cv-112',
+        hanzi: '签证',
+        pinyin: 'qiān zhèng',
+        meaning: 'Visa',
+        notes: 'Types: 电子签 (e-visa) / 旅游签 (tourist) / 商务签 (business) / 探亲签 (family visit) · 免签 (visa-free).',
+        status: 'new'
+      },
+      {
+        id: 'cv-113',
+        hanzi: '延长',
+        pinyin: 'yán cháng',
+        meaning: 'Extend / prolong',
+        notes: '延 (postpone/extend) + 长 (long). E.g. 延长签证 (extend a visa), 延长时间 (extend time).',
+        status: 'new'
+      },
+      {
+        id: 'cv-114',
+        hanzi: '谨慎',
+        pinyin: 'jǐn shèn',
+        meaning: 'Cautious / prudent / careful',
+        notes: 'Emphasizes being careful to avoid mistakes or risk. Compare 仔细 (thorough/attentive to detail).',
+        status: 'new'
+      },
+      {
+        id: 'cv-115',
+        hanzi: '仔细',
+        pinyin: 'zǐ xì',
+        meaning: 'Careful / thorough / attentive to detail',
+        notes: 'E.g. 仔细看 (look closely), 仔细检查 (check carefully).',
+        status: 'new'
+      },
+      {
+        id: 'cv-116',
+        hanzi: '包容',
+        pinyin: 'bāo róng',
+        meaning: 'Tolerant / inclusive / forgiving',
+        notes: '包 (embrace/include) + 容 (hold/forgive). E.g. 包容不同的文化 (embrace different cultures).',
+        status: 'new'
+      },
+      {
+        id: 'cv-117',
+        hanzi: '游水海鲜 vs 冷冻海鲜',
+        speak: '游水海鲜，冷冻海鲜',
+        pinyin: 'yóu shuǐ hǎi xiān / lěng dòng hǎi xiān',
+        meaning: 'Live (swimming) seafood vs. frozen seafood',
+        notes: '游水 (live/swimming in tanks, Cantonese-influenced dining term) vs. 冷冻 (frozen).',
+        status: 'new'
+      },
+      {
+        id: 'cv-118',
+        hanzi: '速冻 / 急冻海鲜',
+        speak: '速冻海鲜，急冻海鲜',
+        pinyin: 'sù dòng / jí dòng hǎi xiān',
+        meaning: 'Quick-frozen / flash-frozen seafood',
+        notes: '速冻 (rapid-freeze, mainland common) / 急冻 (flash-freeze, Cantonese/HK common).',
+        status: 'new'
+      },
+      {
+        id: 'cv-119',
+        hanzi: '品味',
+        pinyin: 'pǐn wèi',
+        meaning: 'Savor / appreciate (verb); taste / refinement (noun)',
+        notes: '品 (sample/taste) + 味 (flavor). E.g. 品味美食 (savor food), 很有品味 (have great taste).',
+        status: 'new'
+      },
+      {
+        id: 'cv-120',
+        hanzi: '吹牛',
+        pinyin: 'chuī niú',
+        meaning: 'Brag / boast / talk big',
+        notes: 'Literally "blow up a cow" (short for 吹牛皮). Colloquial and playful.',
+        status: 'new'
+      },
+      {
+        id: 'cv-121',
+        hanzi: '器 (vs 机)',
+        speak: '器，机',
+        pinyin: 'qì (vs jī)',
+        meaning: 'Device / vessel / utensil / instrument (vs. 机 = machine)',
+        notes: '器 = tool, container, or device (电器, 路由器, 乐器); 机 = powered machine or engine (手机, 洗衣机, 飞机).',
+        status: 'new'
+      },
+      {
+        id: 'cv-122',
+        hanzi: '现代',
+        pinyin: 'xiàn dài',
+        meaning: 'Modern / contemporary',
+        notes: 'E.g. 现代汉语 (Modern Chinese) vs. 古代汉语 (Classical/Ancient Chinese).',
+        status: 'new'
+      },
+      {
+        id: 'cv-123',
+        hanzi: '演讲',
+        pinyin: 'yǎn jiǎng',
+        meaning: 'Speech / lecture / give a talk',
+        notes: '演 (perform/present) + 讲 (speak). Both noun and verb.',
+        status: 'new'
+      },
+      {
+        id: 'cv-124',
+        hanzi: '了解',
+        pinyin: 'liǎo jiě',
+        meaning: 'Understand / know well / find out about',
+        notes: 'Note pronunciation: 了 is liǎo (3rd tone) here!',
+        status: 'new'
+      },
+      {
+        id: 'cv-125',
+        hanzi: '偏向(于)',
+        speak: '偏向于',
+        pinyin: 'piān xiàng (yú)',
+        meaning: 'Lean toward / be inclined to / favor',
+        notes: '偏 (lean/tilt) + 向 (direction) + 于 (toward). E.g. 我更偏向于… (I lean more toward...).',
+        status: 'new'
+      },
+      {
+        id: 'cv-126',
+        hanzi: '买卖 / 生意 / 贸易',
+        speak: '买卖，生意，贸易',
+        pinyin: 'mǎi mài / shēng yì / mào yì',
+        meaning: 'Buying & selling / business / trade',
+        notes: 'Register ladder: 买卖 (colloquial buying & selling) → 生意 (everyday business) → 贸易 (formal/international trade).',
+        status: 'new'
+      },
+      {
+        id: 'cv-127',
+        hanzi: '风格',
+        pinyin: 'fēng gé',
+        meaning: 'Style / aesthetic / manner',
+        notes: 'E.g. 装修风格 (interior design style), 个人风格 (personal style).',
+        status: 'new'
+      },
+      {
+        id: 'cv-128',
+        hanzi: 'AA',
+        speak: '我们分开买单，我们AA，我们A一下',
+        pinyin: 'AA (zhì)',
+        meaning: 'Split the bill / go Dutch',
+        notes: 'Examples: 我们分开买单 / 我们 AA / 我们 A 一下。(Let\'s split the bill.)',
+        status: 'new'
+      },
+      {
+        id: 'cv-129',
+        hanzi: '刮大风',
+        pinyin: 'guā dà fēng',
+        meaning: 'Blow a strong wind / very windy',
+        notes: '刮 (blow, for wind) + 大风 (strong wind). Note: wind uses 刮, rain/snow uses 下.',
+        status: 'new'
+      },
+      {
+        id: 'cv-130',
+        hanzi: '形容',
+        pinyin: 'xíng róng',
+        meaning: 'Describe / depict',
+        notes: 'E.g. 很难形容 (hard to describe), 形容词 (adjective).',
+        status: 'new'
+      },
+      {
+        id: 'cv-131',
+        hanzi: '正式',
+        pinyin: 'zhèng shì',
+        meaning: 'Formal / official',
+        notes: 'Example: 正式放假 (officially on holiday).',
+        status: 'new'
+      },
+      {
+        id: 'cv-132',
+        hanzi: '坚持',
+        pinyin: 'jiān chí',
+        meaning: 'Persist / persevere / stick with it',
+        notes: 'Example: 坚持到最后一刻 (hold on / stick with it until the very last moment).',
         status: 'new'
       }
     ]
