@@ -1253,7 +1253,7 @@ export const STARTER_DECKS = [
         id: 'cf-1',
         hanzi: '红烧',
         pinyin: 'hóng shāo',
-        meaning: 'Braised in dark soy sauce ("red-cooked")',
+        meaning: 'Braised in soy sauce & sugar ("red-cooked")',
         notes: '红 (red) + 烧 (braise/roast). Rich, savory-sweet dark soy glaze (e.g. 红烧肉, 红烧牛肉面).',
         status: 'new'
       },
@@ -1293,7 +1293,7 @@ export const STARTER_DECKS = [
         id: 'cf-6',
         hanzi: '卤水',
         pinyin: 'lǔ shuǐ',
-        meaning: 'Simmered in spiced master soy broth',
+        meaning: 'Spiced master soy brine (for simmering meats, eggs & tofu)',
         notes: '卤 (spiced brine/stew) + 水 (liquid). Also seen as 卤味 (lǔ wèi) for braised meats, eggs, and tofu.',
         status: 'new'
       },
@@ -1463,7 +1463,7 @@ export const STARTER_DECKS = [
         hanzi: '里脊肉',
         pinyin: 'lǐ jǐ ròu',
         meaning: 'Tenderloin (extra-lean pork or beef strip)',
-        notes: '里脊 = inner spine tenderloin. Super soft, boneless, fat-free cut (e.g. 糖醋里脊).',
+        notes: '里脊 = inner spine tenderloin. Super soft, boneless, very lean cut (e.g. 糖醋里脊).',
         status: 'new'
       },
       {
@@ -1774,7 +1774,7 @@ export const STARTER_DECKS = [
       {
         id: 'nr-18',
         hanzi: '红油抄手',
-        pinyin: 'hóng yǒu chāo shǒu',
+        pinyin: 'hóng yóu chāo shǒu',
         meaning: 'Sichuan folded wontons in aromatic sweet-spicy chili oil',
         notes: '抄手 (chāo shǒu) is the Sichuan word for 馄饨 (hún tun = wonton), named after how the wrapper folds like crossed arms.',
         status: 'new'
@@ -1800,7 +1800,7 @@ export const STARTER_DECKS = [
         hanzi: '肉夹馍',
         pinyin: 'ròu jiā mó',
         meaning: 'Xi\'an crispy flatbread stuffed with spiced chopped braised pork',
-        notes: 'Literally "meat挟(sandwiched in) flatbread"—the Chinese burger!',
+        notes: 'Literally "meat 夹 (jiā, sandwiched in) flatbread"—the Chinese burger!',
         status: 'new'
       },
       {
@@ -1944,7 +1944,7 @@ export const STARTER_DECKS = [
         id: 'bt-16',
         hanzi: '厚乳拿铁',
         pinyin: 'hòu rǔ ná tiě',
-        meaning: 'Rich condensed/cold-filtered milk caffe latte',
+        meaning: 'Rich ultra-filtered thick-milk latte',
         notes: '厚乳 (thick rich milk) + 拿铁 (latte). Also 生椰拿铁 (shēng yē ná tiě = coconut latte, Luckin Coffee\'s #1 hit).',
         status: 'new'
       },
@@ -2018,7 +2018,7 @@ export const STARTER_DECKS = [
         hanzi: '鱼香肉丝',
         pinyin: 'yú xiāng ròu sī',
         meaning: 'Shredded pork in sweet-sour-garlic-chili sauce (with wood-ear mushrooms & bamboo shoots)',
-        notes: '魚香 (garlic-pickled chili-vinegar flavor, no fish) + 肉丝 (shredded pork).',
+        notes: '鱼香 (garlic-pickled chili-vinegar flavor, no fish) + 肉丝 (shredded pork).',
         status: 'new'
       },
       {
@@ -2033,7 +2033,7 @@ export const STARTER_DECKS = [
         id: 'cd-4',
         hanzi: '回锅肉',
         pinyin: 'huí guō ròu',
-        meaning: 'Twice-cooked pork belly (simmered then wok-seared with chili bean paste & garlic苗)',
+        meaning: 'Twice-cooked pork belly (simmered then wok-seared with chili bean paste & garlic sprouts (蒜苗))',
         notes: '回锅 = "return to the wok". Sichuan\'s #1 homestyle pork dish.',
         status: 'new'
       },

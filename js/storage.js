@@ -12,7 +12,55 @@ const STORAGE_KEYS = {
   STARTER_VERSION: 'hanzi_menu_starter_ver_v1'
 };
 
-const STARTER_SCHEMA_VERSION = 'v4';
+const STARTER_SCHEMA_VERSION = 'v5';
+
+const STARTER_CARD_PATCHES_V5 = {
+  'nr-18': {
+    pinyin: { old: 'hóng yǒu chāo shǒu', next: 'hóng yóu chāo shǒu' }
+  },
+  'nr-21': {
+    notes: {
+      old: 'Literally "meat挟(sandwiched in) flatbread"—the Chinese burger!',
+      next: 'Literally "meat 夹 (jiā, sandwiched in) flatbread"—the Chinese burger!'
+    }
+  },
+  'cd-2': {
+    notes: {
+      old: '魚香 (garlic-pickled chili-vinegar flavor, no fish) + 肉丝 (shredded pork).',
+      next: '鱼香 (garlic-pickled chili-vinegar flavor, no fish) + 肉丝 (shredded pork).'
+    }
+  },
+  'cd-4': {
+    meaning: {
+      old: 'Twice-cooked pork belly (simmered then wok-seared with chili bean paste & garlic苗)',
+      next: 'Twice-cooked pork belly (simmered then wok-seared with chili bean paste & garlic sprouts (蒜苗))'
+    }
+  },
+  'cf-6': {
+    meaning: {
+      old: 'Simmered in spiced master soy broth',
+      next: 'Spiced master soy brine (for simmering meats, eggs & tofu)'
+    }
+  },
+  'cf-1': {
+    meaning: {
+      old: 'Braised in dark soy sauce ("red-cooked")',
+      next: 'Braised in soy sauce & sugar ("red-cooked")'
+    }
+  },
+  'bt-16': {
+    meaning: {
+      old: 'Rich condensed/cold-filtered milk caffe latte',
+      next: 'Rich ultra-filtered thick-milk latte'
+    }
+  },
+  'ms-2': {
+    notes: {
+      old: '里脊 = inner spine tenderloin. Super soft, boneless, fat-free cut (e.g. 糖醋里脊).',
+      next: '里脊 = inner spine tenderloin. Super soft, boneless, very lean cut (e.g. 糖醋里脊).'
+    }
+  }
+};
 
 const LEGACY_LESSON_IDS = new Set([
   'deck-level9-lesson1',
@@ -168,6 +216,23 @@ export const storage = {
 
       if (missingCurated.length > 0) {
         decks = [...missingCurated, ...decks];
+      }
+
+      // Non-destructive v5 patch: update buggy starter card text only if unedited by user
+      if (!versionOk) {
+        for (const deck of decks) {
+          if (!Array.isArray(deck.cards)) continue;
+          for (const card of deck.cards) {
+            const patch = STARTER_CARD_PATCHES_V5[card.id];
+            if (!patch) continue;
+            for (const [field, { old, next }] of Object.entries(patch)) {
+              if (card[field] === old) {
+                card[field] = next;
+                modified = true;
+              }
+            }
+          }
+        }
       }
 
       // One-time migration: remove the 5 deleted legacy Level 9 lesson decks

@@ -174,7 +174,20 @@ export function generatePinyin(text) {
 export function getCharacterBreakdown(hanzi, precomputedPinyin = null) {
   if (!hanzi) return [];
   const chars = Array.from(hanzi).filter(ch => RE_HANZI_EXT.test(ch));
-  const phrasePinyinParts = (precomputedPinyin || generatePinyin(hanzi)).split(/\s+/);
+  const rawPinyin = (precomputedPinyin || generatePinyin(hanzi)).trim();
+
+  if (chars.length === 1) {
+    return [{
+      char: chars[0],
+      pinyin: rawPinyin.replace(/["“”()]/g, '').trim() || CHAR_PINYIN[chars[0]] || '',
+      gloss: CHAR_GLOSSARY[chars[0]] || null
+    }];
+  }
+
+  const phrasePinyinParts = rawPinyin
+    .split(/\s+/)
+    .map(token => token.replace(/["“”(),，]/g, '').trim())
+    .filter(token => token && !/^(?:\/|\||-|—|vs)$/i.test(token));
 
   return chars.map((ch, idx) => ({
     char: ch,

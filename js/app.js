@@ -405,22 +405,25 @@ function initStudyControls() {
 
   dom.frontCharPeekBtn?.addEventListener('click', async e => {
     e.stopPropagation();
-    const peekBox = dom.frontPeekBox;
+    const hanziEl = dom.frontHanziText;
     const card = session.getCurrentCard();
-    if (!peekBox || !card) return;
+    if (!hanziEl || !card) return;
 
-    if (!peekBox.classList.contains('hidden')) {
-      peekBox.classList.add('hidden');
+    if (hanziEl.classList.contains('show-pinyin')) {
+      resetFrontPinyinToggle(card);
       return;
     }
 
-    const { getCharacterBreakdown } = await getPinyinMod();
+    const { generatePinyin, getCharacterBreakdown } = await getPinyinMod();
     // Guard against card changing while lazy import resolves
     if (session.getCurrentCard() !== card) return;
-    const breakdown = getCharacterBreakdown(card.hanzi, card.pinyin);
-    const clues = breakdown.map(b => `${b.char} = ${b.gloss || b.pinyin}`).join(' · ');
-    peekBox.textContent = clues || `Pinyin: ${card.pinyin}`;
-    peekBox.classList.remove('hidden');
+    const resolvedPinyin = card.pinyin || generatePinyin(card.hanzi);
+    const breakdown = getCharacterBreakdown(card.hanzi, resolvedPinyin);
+    hanziEl.innerHTML = buildRubyHanziHtml(card.hanzi, resolvedPinyin, breakdown);
+    hanziEl.classList.add('show-pinyin');
+    dom.frontCharPeekBtn.classList.add('active');
+    dom.frontCharPeekBtn.textContent = '🔤 Hide Pinyin';
+    dom.frontCharPeekBtn.setAttribute('aria-pressed', 'true');
   });
 
   dom.backBreakdownChips?.addEventListener('click', e => {
@@ -476,6 +479,45 @@ function initStudyControls() {
   });
 
   dom.goToPasteFromEmptyBtn?.addEventListener('click', () => switchTab('view-paste'));
+}
+
+const RE_HANZI_EXT = /[\u2e80-\u2eff\u4e00-\u9fff]/;
+
+function buildRubyHanziHtml(hanzi, pinyin, breakdown) {
+  if (!breakdown || breakdown.length === 0) {
+    return pinyin
+      ? `<ruby class="hanzi-ruby">${escapeHtml(hanzi)}<rt class="ruby-py">${escapeHtml(pinyin)}</rt></ruby>`
+      : escapeHtml(hanzi);
+  }
+  const chars = Array.from(hanzi);
+  let hanziIdx = 0;
+  let html = '';
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    if (RE_HANZI_EXT.test(ch)) {
+      const py = breakdown[hanziIdx]?.pinyin || '';
+      hanziIdx++;
+      html += py
+        ? `<ruby class="hanzi-ruby">${escapeHtml(ch)}<rt class="ruby-py">${escapeHtml(py)}</rt></ruby>`
+        : escapeHtml(ch);
+    } else {
+      html += escapeHtml(ch);
+    }
+  }
+  return html;
+}
+
+function resetFrontPinyinToggle(card = null) {
+  dom.frontPeekBox?.classList.add('hidden');
+  if (dom.frontHanziText) {
+    dom.frontHanziText.classList.remove('show-pinyin');
+    if (card) dom.frontHanziText.textContent = card.hanzi;
+  }
+  if (dom.frontCharPeekBtn) {
+    dom.frontCharPeekBtn.classList.remove('active');
+    dom.frontCharPeekBtn.textContent = '🔤 Show Pinyin';
+    dom.frontCharPeekBtn.setAttribute('aria-pressed', 'false');
+  }
 }
 
 function handleCardFlip() {
@@ -625,7 +667,7 @@ function renderStudyView() {
     dom.backDeckOriginBadge.classList.toggle('hidden', !showOrigin);
   }
 
-  dom.frontPeekBox?.classList.add('hidden');
+  resetFrontPinyinToggle();
 
   const charLen = Array.from(card.hanzi).length;
   const lenAttr = charLen <= 2 ? '2' : charLen === 3 ? '3' : charLen === 4 ? '4' : 'long';
